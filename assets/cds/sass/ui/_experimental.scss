@@ -3,6 +3,8 @@
 // 01. Dynamic Table of Contents
 // 02. "Copy Code" Button
 
+@forward "../base/utility";
+@forward "../base/content";
 
 // Dynamic Table of Contents
 
@@ -69,6 +71,7 @@
 /* --------------------------------------- */
 .back-to-toc {
 	@extend .icon-fa;
+	font-size: 14px;
 	float: right;
 	text-decoration: none;
 	position: relative;

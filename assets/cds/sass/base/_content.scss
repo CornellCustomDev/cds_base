@@ -17,6 +17,7 @@
 // 15. Panel and Pill Containers (Non-Semantic)
 // 16. Journal Article
 
+@forward "../base/utility";
 
 // Typography
 
@@ -170,6 +171,9 @@ small {
 .red-border {
 	border-color: #b31b1b !important;
 }
+.red-text {
+	color: #b31b1b;
+}
 .dark {
 	color: #cdcdcd;
 	
@@ -190,6 +194,9 @@ small {
 	}
 	.red-border {
 		border-color: #cc4d4d !important;
+	}
+	.red-text {
+		color: #fe8f8f;
 	}
 	
 	&.gray, &.fill {
@@ -1108,6 +1115,116 @@ figcaption, .caption {
 	}
 }
 
+.square-img { // force an image to crop to a square
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+}
+
+.media-backdrop { // apply an <img> or <video> tag as a background to its container (which must have relative or absolute positioning)
+	position: relative;
+	
+	&.dark[class*='backdrop-overlay'] { // text is a bit brighter than a standard .dark region, to account for the image showing through
+		color: #e8e8e8;
+		
+		.intro { color: #ddd; }
+	}
+	
+	& > :not(#skipnav):not(.cu-search):not(img):not(video) { // includes compatibility for use on the main page #header
+		z-index: 1;
+	}
+	& > img, & > video {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	&.backdrop-overlay {
+		&:after {
+			@extend .stunt-double-lite;
+			content: '';
+			background: rgba(255,255,255,0.86);
+			z-index: 0;
+		}
+		&.dark:after {
+			background: rgba(0,0,0,0.7);
+		}
+	} 
+	&.backdrop-gradient {
+		&:after {
+			@extend .stunt-double-lite;
+			content: '';
+			background: linear-gradient(to bottom, rgba(255,255,255,0.92) 10%,rgba(255,255,255,0.1) 100%);
+			z-index: 0;
+		}
+		&.to-top:after {
+			background: linear-gradient(to top, rgba(255,255,255,0.92) 10%,rgba(255,255,255,0.1) 100%);
+		}
+		&.dark:after {
+			background: linear-gradient(to bottom, rgba(0,0,0,0.9) 10%,rgba(0,0,0,0.1) 100%);
+		}
+		&.dark.to-top:after {
+			background: linear-gradient(to top, rgba(0,0,0,0.9) 10%,rgba(0,0,0,0.1) 100%);
+		}
+	}
+	
+	.pause-container {
+		display: flex;
+		justify-content: flex-end;
+		position: absolute;
+		top: auto;
+		right: 0;
+		bottom: 15px;
+		left: 0;
+		z-index: 5;
+		
+		@media (min-width: 1024px) {
+			bottom: 25px;
+		}
+		@media (min-width: 1200px) {
+			bottom: 50px;
+		}
+		
+		.container & {
+			bottom: 15px;
+			
+			.button-pause {
+				margin-right: 15px;
+			}
+		}
+	}
+	.button-pause {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 31px;
+		height: 31px;
+		padding: 0;
+		background: rgba(0,0,0,0.2) url('../images/ui/video/icon_pause.svg') 50% 50% no-repeat;
+		color: #fff;
+		border: 2px solid rgba(255,255,255,0.6);
+		border-radius: 200em;
+		
+// 		position: absolute;
+// 		top: auto;
+// 		right: 0;
+// 		bottom: 0;
+// 		left: auto;
+// 		z-index: 2;
+	}
+	.button-pause.paused {
+		background-image: url('../images/ui/video/icon_play.svg');
+	}
+	.button-pause:hover, .button-pause:focus {
+		background-color: rgba(0,0,0,0.6);
+		border-color: rgba(255,255,255,0.9);
+	}
+	.button-pause:active {
+		background-color: rgba(0,0,0,1);
+		opacity: 0.6;
+	}
+}
+
 .responsive-banner { // responsive, wide-proportion images, constrained by viewport height
 	width: 100%;
 	aspect-ratio: 10/3;
@@ -1172,11 +1289,11 @@ figcaption, .caption {
 		@media (min-width: 768px) {	min-height: 240px; }
 	}
 	
-	#header:has(&:last-child) {
+	#header:has(&:last-child), 
+	#header:has(+ main > article > &:first-child) {
 		border-bottom: 0;
 	}
 }
-
 
 // Fluid Alignment
 
@@ -1614,6 +1731,9 @@ table {
 	.dark & {
 		color: #ddd;
 	}
+}
+ul.panel, ol.panel {
+	list-style: none;
 }
 
 a.pill, button.pill, .pill[role='button'] {

@@ -1,6 +1,9 @@
 // CDS Component: Basic card grids and listings, with shared markup
 // ---------------------------------------------------------------------------
 
+@forward "../base/utility";
+@forward "../base/content";
+
 .layout-cards {
 	$cards: &;
 	

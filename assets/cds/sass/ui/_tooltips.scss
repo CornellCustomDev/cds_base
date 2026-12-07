@@ -3,6 +3,8 @@
 // 01. Tooltip Sources
 // 02. Tooltip Display
 
+@forward "../base/utility";
+@forward "../base/content";
 
 // Tooltip Sources
 
@@ -49,7 +51,7 @@ button.tooltip {
 .ui-tooltip {
 	@extend .mini;
 	background: #fafafa;
-	border: 1px solid darken(#fff,50%);
+	border: 1px solid gray;
 	color: #333;
 	font-weight: normal;
 	line-height: 1.4;
@@ -70,7 +72,7 @@ button.tooltip {
 		bottom: -12px;
 	}
 	arrow:before {
-		border: 12px solid darken(#fff,70%);
+		border: 12px solid #4d4d4d;
 		border-bottom-width: 0;
 		border-left-color: transparent;
 		border-right-color: transparent;

@@ -59,6 +59,8 @@
 				}
 				
 				& > li {
+					position: relative;
+					margin: 0 0 2em;
 					
 					// Position menu items for column-based tab order (JavaScript-supported)
 					// -- supports a maximum of 8 rows (many more than should be present)
@@ -89,9 +91,6 @@
 					&.col3f { grid-area: col3f; }
 					&.col3g { grid-area: col3g; }
 					&.col3h { grid-area: col3h; }
-					
-					position: relative;
-					margin: 0 0 2em;
 					
 					li {
 						margin: 0 0 0.4em;
@@ -217,7 +216,7 @@
 	// Mega Man mode...
 	&.dropdown-megaman {
 		@media (min-width: 1200px) {
-			background:  url('../images/fun/rush_sprite.gif') 1vw 100% no-repeat, url('../images/fun/megaman_sprite.gif') calc(1vw + 21px) 100% no-repeat;
+			background:  url('../images/photos/rush_sprite.gif') 1vw 100% no-repeat, url('../images/photos/megaman_sprite.gif') calc(1vw + 21px) 100% no-repeat;
 			
 			&.fill:not(.dark) { background-color: #ededed; }
 		}
@@ -273,7 +272,7 @@
 		@media (min-width: 960px) {
 			.top-level-li > .children > li > a {
 				font-size: 1.3em;
-				font-family: Iowan Old Style, Georgia, serif;
+				font-family: Iowan Old Style, Georgia, serif; // will typically become Freight Text via _type-freight.scss
 			}
 		}
 	}
@@ -322,6 +321,30 @@
 		}
 		.link-button {
 			display: inline-block !important;
+		}
+	}
+	
+	// Descriptions
+	a + p, a + button + p {
+		color: #606060;
+		margin: 0.5em 0 1.5em;
+		
+		@media (max-width: 959px) {
+			padding: 0 3.75em 0.5em 1em;
+		}
+		
+		a {
+			display: revert !important;
+			padding: revert !important;
+			background: none !important;
+			text-decoration: underline !important;
+		}
+	}
+	.dark & a + p, &.dark a + p, .dark & a + button + p, &.dark a + button + p { color: #b1b1b1; }
+	
+	li.open > a:has(+ button + p) {
+		@media (max-width: 959px) {
+			border-bottom: 0 !important;
 		}
 	}
 }

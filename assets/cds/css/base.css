@@ -1,8 +1,4 @@
 @charset "UTF-8";
-:root {
-  --cu-red: #b31b1b;
-}
-
 .sr-only, .cds-slider .campaign-nav .num {
   position: absolute;
   width: 1px;
@@ -43,7 +39,7 @@
   position: absolute;
   top: 10px;
   left: 15px;
-  z-index: 5;
+  z-index: 6;
 }
 #skipnav a {
   background: #006699;
@@ -159,7 +155,7 @@
   width: 100%;
 }
 
-.stunt-double-lite, .cds-slider .slide-buffer, .layout-cards.tiles .group-image:before {
+.stunt-double-lite, .cds-slider .slide-buffer, .layout-cards.tiles .group-image:before, .media-backdrop.backdrop-overlay:after, .media-backdrop.backdrop-gradient:after {
   position: absolute;
   top: 0;
   left: 0;
@@ -310,10 +306,7 @@ dom-hidden, .dom-hidden {
   opacity: 0.5;
 }
 
-body, .sans, .block-callout .badge, .secondary-navigation > ul > li.current-menu-ancestor.current-menu-parent > a,
-.secondary .menu-block-title,
-div.sidebar .menu-block-title,
-details .menu-block-title {
+body, .sans, .block-callout .badge {
   font-family: -apple-system, system-ui, sans-serif;
 }
 
@@ -344,11 +337,11 @@ body pre.mini, body .block-callout pre.badge, .block-callout body pre.badge, bod
   font-size: 11px;
   letter-spacing: -0.03em;
 }
-body.small, body.pager, .layout-cards .card body.summary, .layout-cards .card body.h4, form body.description, body.caption, body.smallprint, body .small, body .pager, body details.classic, body .accordion-set.classic details, .accordion-set.classic body details, body details.simple, body .accordion-set.simple details, .accordion-set.simple body details, body details.compact, body .accordion-set.compact details, .accordion-set.compact body details, body .layout-cards .card .summary, .layout-cards .card body .summary, body .layout-cards .card h4, .layout-cards .card body h4, body .layout-cards .card .h4, .layout-cards .card body .h4, body fieldset legend, fieldset body legend, body form .description, form body .description, body .secondary-navigation ul ul ul li, .secondary-navigation ul ul ul body li, body .menu-block-title + .secondary-navigation ul ul li, .menu-block-title + .secondary-navigation ul ul body li, body figcaption, body .caption, body .smallprint, body dl.documentation dd, dl.documentation body dd, body input.small, body button.small, body .link-button.small {
+body.small, body.pager, .layout-cards .card body.h4, .layout-cards .card body.summary, form body.description, body.caption, body.smallprint, body .small, body .pager, body details.compact, body .accordion-set.compact details, .accordion-set.compact body details, body details.classic, body .accordion-set.classic details, .accordion-set.classic body details, body details.simple, body .accordion-set.simple details, .accordion-set.simple body details, body .layout-cards .card h4, .layout-cards .card body h4, body .layout-cards .card .h4, .layout-cards .card body .h4, body .layout-cards .card .summary, .layout-cards .card body .summary, body form .description, form body .description, body fieldset legend, fieldset body legend, body .secondary-navigation ul ul ul li, .secondary-navigation ul ul ul body li, body .menu-block-title + .secondary-navigation ul ul li, .menu-block-title + .secondary-navigation ul ul body li, body figcaption, body .caption, body .smallprint, body dl.documentation dd, dl.documentation body dd, body input.small, body button.small, body .link-button.small {
   font-size: 15px;
 }
 @media (min-width: 1200px) {
-  body.small, body.pager, .layout-cards .card body.summary, .layout-cards .card body.h4, form body.description, body.caption, body.smallprint, body .small, body .pager, body details.classic, body .accordion-set.classic details, .accordion-set.classic body details, body details.simple, body .accordion-set.simple details, .accordion-set.simple body details, body details.compact, body .accordion-set.compact details, .accordion-set.compact body details, body .layout-cards .card .summary, .layout-cards .card body .summary, body .layout-cards .card h4, .layout-cards .card body h4, body .layout-cards .card .h4, .layout-cards .card body .h4, body fieldset legend, fieldset body legend, body form .description, form body .description, body .secondary-navigation ul ul ul li, .secondary-navigation ul ul ul body li, body .menu-block-title + .secondary-navigation ul ul li, .menu-block-title + .secondary-navigation ul ul body li, body figcaption, body .caption, body .smallprint, body dl.documentation dd, dl.documentation body dd, body input.small, body button.small, body .link-button.small {
+  body.small, body.pager, .layout-cards .card body.h4, .layout-cards .card body.summary, form body.description, body.caption, body.smallprint, body .small, body .pager, body details.compact, body .accordion-set.compact details, .accordion-set.compact body details, body details.classic, body .accordion-set.classic details, .accordion-set.classic body details, body details.simple, body .accordion-set.simple details, .accordion-set.simple body details, body .layout-cards .card h4, .layout-cards .card body h4, body .layout-cards .card .h4, .layout-cards .card body .h4, body .layout-cards .card .summary, .layout-cards .card body .summary, body form .description, form body .description, body fieldset legend, fieldset body legend, body .secondary-navigation ul ul ul li, .secondary-navigation ul ul ul body li, body .menu-block-title + .secondary-navigation ul ul li, .menu-block-title + .secondary-navigation ul ul body li, body figcaption, body .caption, body .smallprint, body dl.documentation dd, dl.documentation body dd, body input.small, body button.small, body .link-button.small {
     font-size: 16px;
   }
 }
@@ -435,7 +428,7 @@ div:has(h1) + p.intro {
   margin-top: -0.25em;
 }
 
-p.intro.small, p.intro.pager, .layout-cards .card p.intro.summary, .layout-cards .card p.intro.h4, form p.intro.description, p.intro.caption, p.intro.smallprint {
+p.intro.small, p.intro.pager, .layout-cards .card p.intro.h4, .layout-cards .card p.intro.summary, form p.intro.description, p.intro.caption, p.intro.smallprint {
   font-size: 1.1666666667em;
 }
 
@@ -463,14 +456,14 @@ details .menu-block-title a:focus {
   color: #000;
 }
 
-.soft, .accordion-set button.expand-all:hover:before, .accordion-set button.expand-all, .layout-cards .card h4, .layout-cards .card .h4, fieldset.semantic > legend:not(.sr-only), .secondary-navigation a,
+.soft, .accordion-set button.expand-all, .accordion-set button.expand-all:hover:before, .layout-cards .card h4, .layout-cards .card .h4, fieldset.semantic > legend:not(.sr-only), .secondary-navigation a,
 .secondary .menu-block-title a,
 div.sidebar .menu-block-title a,
 details .menu-block-title a, .smallprint, dl.documentation dd {
   color: #525252;
 }
 
-.dim, .accordion-set button.expand-all:active:before, .accordion-set button.expand-all:active:hover:before, .accordion-set button.expand-all:active, .accordion-set button.expand-all:active:hover, .accordion-set button.expand-all:before, fieldset legend, form .description, .secondary-navigation a:active,
+.dim, .accordion-set button.expand-all:before, .accordion-set button.expand-all:active, .accordion-set button.expand-all:active:hover, .accordion-set button.expand-all:active:before, .accordion-set button.expand-all:active:hover:before, form .description, fieldset legend, .secondary-navigation a:active,
 .secondary .menu-block-title a:active,
 div.sidebar .menu-block-title a:active,
 details .menu-block-title a:active {
@@ -483,6 +476,10 @@ details .menu-block-title a:active {
 
 .red-border, .block-callout h2:after, .block-callout h3:after {
   border-color: #b31b1b !important;
+}
+
+.red-text {
+  color: #b31b1b;
 }
 
 .dark {
@@ -527,7 +524,7 @@ details .menu-block-title .dark a:focus {
 .dark div.sidebar .menu-block-title a,
 div.sidebar .menu-block-title .dark a,
 .dark details .menu-block-title a,
-details .menu-block-title .dark a, .dark .smallprint, .dark dl.documentation dd, dl.documentation .dark dd, .dark .dim, .dark .accordion-set button.expand-all:before, .accordion-set .dark button.expand-all:before, .dark fieldset legend, fieldset .dark legend, .dark form .description, form .dark .description {
+details .menu-block-title .dark a, .dark .smallprint, .dark dl.documentation dd, dl.documentation .dark dd, .dark .dim, .dark .accordion-set button.expand-all:before, .accordion-set .dark button.expand-all:before, .dark form .description, form .dark .description, .dark fieldset legend, fieldset .dark legend {
   color: #a1a1a1;
 }
 .dark .dim-border, .dark #main article footer, #main article .dark footer, .dark dl.documentation.by-category dd:not(.disabled) + .first-of-category, dl.documentation.by-category .dark dd:not(.disabled) + .first-of-category, .dark hr, .dark article section, article .dark section {
@@ -535,6 +532,9 @@ details .menu-block-title .dark a, .dark .smallprint, .dark dl.documentation dd,
 }
 .dark .red-border, .dark .block-callout h2:after, .block-callout .dark h2:after, .dark .block-callout h3:after, .block-callout .dark h3:after {
   border-color: #cc4d4d !important;
+}
+.dark .red-text {
+  color: #fe8f8f;
 }
 .dark.gray, .dark.fill {
   background: #222;
@@ -552,19 +552,79 @@ details .menu-block-title .dark a, .dark .smallprint, .dark dl.documentation dd,
 .dark.navy p.intro, .dark.blue p.intro, .dark.navy.navbar p.intro, .dark.blue.navbar p.intro, .dark.navy.navbar.fill p.intro, .dark.blue.navbar.fill p.intro {
   color: #b5c4c9;
 }
-.dark.navy .soft, .dark.navy .accordion-set button.expand-all, .accordion-set .dark.navy button.expand-all, .dark.navy .layout-cards .card h4, .layout-cards .card .dark.navy h4, .dark.navy .layout-cards .card .h4, .layout-cards .card .dark.navy .h4, .dark.navy .secondary-navigation a, .secondary-navigation .dark.navy a,
+.dark.navy .soft, .dark.navy .accordion-set button.expand-all, .accordion-set .dark.navy button.expand-all, .dark.navy .accordion-set button.expand-all:hover:before, .accordion-set .dark.navy button.expand-all:hover:before, .dark.navy .layout-cards .card h4, .layout-cards .card .dark.navy h4, .dark.navy .layout-cards .card .h4, .layout-cards .card .dark.navy .h4, .dark.navy fieldset.semantic > legend:not(.sr-only), .dark.navy .secondary-navigation a, .secondary-navigation .dark.navy a,
 .dark.navy .secondary .menu-block-title a,
 .secondary .menu-block-title .dark.navy a,
 .dark.navy div.sidebar .menu-block-title a,
 div.sidebar .menu-block-title .dark.navy a,
 .dark.navy details .menu-block-title a,
-details .menu-block-title .dark.navy a, .dark.navy .smallprint, .dark.navy dl.documentation dd, dl.documentation .dark.navy dd, .dark.navy .dim, .dark.navy .accordion-set button.expand-all:before, .accordion-set .dark.navy button.expand-all:before, .dark.navy fieldset legend, fieldset .dark.navy legend, .dark.navy form .description, form .dark.navy .description, .dark.blue .soft, .dark.blue .accordion-set button.expand-all, .accordion-set .dark.blue button.expand-all, .dark.blue .layout-cards .card h4, .layout-cards .card .dark.blue h4, .dark.blue .layout-cards .card .h4, .layout-cards .card .dark.blue .h4, .dark.blue .secondary-navigation a, .secondary-navigation .dark.blue a,
+details .menu-block-title .dark.navy a, .dark.navy .smallprint, .dark.navy dl.documentation dd, dl.documentation .dark.navy dd, .dark.navy .dim, .dark.navy .accordion-set button.expand-all:before, .accordion-set .dark.navy button.expand-all:before, .dark.navy .accordion-set button.expand-all:active, .accordion-set .dark.navy button.expand-all:active, .dark.navy .accordion-set button.expand-all:active:hover, .accordion-set .dark.navy button.expand-all:active:hover, .dark.navy .accordion-set button.expand-all:active:before, .accordion-set .dark.navy button.expand-all:active:before, .dark.navy .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.navy button.expand-all:active:hover:before, .dark.navy form .description, form .dark.navy .description, .dark.navy fieldset legend, fieldset .dark.navy legend, .dark.navy .secondary-navigation a:active, .secondary-navigation .dark.navy a:active,
+.dark.navy .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.navy a:active,
+.dark.navy div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.navy a:active,
+.dark.navy details .menu-block-title a:active,
+details .menu-block-title .dark.navy a:active, .dark.blue .soft, .dark.blue .accordion-set button.expand-all, .accordion-set .dark.blue button.expand-all, .dark.blue .accordion-set button.expand-all:hover:before, .accordion-set .dark.blue button.expand-all:hover:before, .dark.blue .layout-cards .card h4, .layout-cards .card .dark.blue h4, .dark.blue .layout-cards .card .h4, .layout-cards .card .dark.blue .h4, .dark.blue fieldset.semantic > legend:not(.sr-only), .dark.blue .secondary-navigation a, .secondary-navigation .dark.blue a,
 .dark.blue .secondary .menu-block-title a,
 .secondary .menu-block-title .dark.blue a,
 .dark.blue div.sidebar .menu-block-title a,
 div.sidebar .menu-block-title .dark.blue a,
 .dark.blue details .menu-block-title a,
-details .menu-block-title .dark.blue a, .dark.blue .smallprint, .dark.blue dl.documentation dd, dl.documentation .dark.blue dd, .dark.blue .dim, .dark.blue .accordion-set button.expand-all:before, .accordion-set .dark.blue button.expand-all:before, .dark.blue fieldset legend, fieldset .dark.blue legend, .dark.blue form .description, form .dark.blue .description, .dark.navy.navbar .soft, .dark.navy.navbar .dim, .dark.blue.navbar .soft, .dark.blue.navbar .dim, .dark.navy.navbar.fill .soft, .dark.navy.navbar.fill .dim, .dark.blue.navbar.fill .soft, .dark.blue.navbar.fill .dim {
+details .menu-block-title .dark.blue a, .dark.blue .smallprint, .dark.blue dl.documentation dd, dl.documentation .dark.blue dd, .dark.blue .dim, .dark.blue .accordion-set button.expand-all:before, .accordion-set .dark.blue button.expand-all:before, .dark.blue .accordion-set button.expand-all:active, .accordion-set .dark.blue button.expand-all:active, .dark.blue .accordion-set button.expand-all:active:hover, .accordion-set .dark.blue button.expand-all:active:hover, .dark.blue .accordion-set button.expand-all:active:before, .accordion-set .dark.blue button.expand-all:active:before, .dark.blue .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.blue button.expand-all:active:hover:before, .dark.blue form .description, form .dark.blue .description, .dark.blue fieldset legend, fieldset .dark.blue legend, .dark.blue .secondary-navigation a:active, .secondary-navigation .dark.blue a:active,
+.dark.blue .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.blue a:active,
+.dark.blue div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.blue a:active,
+.dark.blue details .menu-block-title a:active,
+details .menu-block-title .dark.blue a:active, .dark.navy.navbar .soft, .dark.navy.navbar .accordion-set button.expand-all, .accordion-set .dark.navy.navbar button.expand-all, .dark.navy.navbar .accordion-set button.expand-all:hover:before, .accordion-set .dark.navy.navbar button.expand-all:hover:before, .dark.navy.navbar .layout-cards .card h4, .layout-cards .card .dark.navy.navbar h4, .dark.navy.navbar .layout-cards .card .h4, .layout-cards .card .dark.navy.navbar .h4, .dark.navy.navbar fieldset.semantic > legend:not(.sr-only), .dark.navy.navbar .secondary-navigation a, .secondary-navigation .dark.navy.navbar a,
+.dark.navy.navbar .secondary .menu-block-title a,
+.secondary .menu-block-title .dark.navy.navbar a,
+.dark.navy.navbar div.sidebar .menu-block-title a,
+div.sidebar .menu-block-title .dark.navy.navbar a,
+.dark.navy.navbar details .menu-block-title a,
+details .menu-block-title .dark.navy.navbar a, .dark.navy.navbar .dim, .dark.navy.navbar .accordion-set button.expand-all:before, .accordion-set .dark.navy.navbar button.expand-all:before, .dark.navy.navbar .accordion-set button.expand-all:active, .accordion-set .dark.navy.navbar button.expand-all:active, .dark.navy.navbar .accordion-set button.expand-all:active:hover, .accordion-set .dark.navy.navbar button.expand-all:active:hover, .dark.navy.navbar .accordion-set button.expand-all:active:before, .accordion-set .dark.navy.navbar button.expand-all:active:before, .dark.navy.navbar .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.navy.navbar button.expand-all:active:hover:before, .dark.navy.navbar form .description, form .dark.navy.navbar .description, .dark.navy.navbar fieldset legend, fieldset .dark.navy.navbar legend, .dark.navy.navbar .secondary-navigation a:active, .secondary-navigation .dark.navy.navbar a:active,
+.dark.navy.navbar .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.navy.navbar a:active,
+.dark.navy.navbar div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.navy.navbar a:active,
+.dark.navy.navbar details .menu-block-title a:active,
+details .menu-block-title .dark.navy.navbar a:active, .dark.blue.navbar .soft, .dark.blue.navbar .accordion-set button.expand-all, .accordion-set .dark.blue.navbar button.expand-all, .dark.blue.navbar .accordion-set button.expand-all:hover:before, .accordion-set .dark.blue.navbar button.expand-all:hover:before, .dark.blue.navbar .layout-cards .card h4, .layout-cards .card .dark.blue.navbar h4, .dark.blue.navbar .layout-cards .card .h4, .layout-cards .card .dark.blue.navbar .h4, .dark.blue.navbar fieldset.semantic > legend:not(.sr-only), .dark.blue.navbar .secondary-navigation a, .secondary-navigation .dark.blue.navbar a,
+.dark.blue.navbar .secondary .menu-block-title a,
+.secondary .menu-block-title .dark.blue.navbar a,
+.dark.blue.navbar div.sidebar .menu-block-title a,
+div.sidebar .menu-block-title .dark.blue.navbar a,
+.dark.blue.navbar details .menu-block-title a,
+details .menu-block-title .dark.blue.navbar a, .dark.blue.navbar .dim, .dark.blue.navbar .accordion-set button.expand-all:before, .accordion-set .dark.blue.navbar button.expand-all:before, .dark.blue.navbar .accordion-set button.expand-all:active, .accordion-set .dark.blue.navbar button.expand-all:active, .dark.blue.navbar .accordion-set button.expand-all:active:hover, .accordion-set .dark.blue.navbar button.expand-all:active:hover, .dark.blue.navbar .accordion-set button.expand-all:active:before, .accordion-set .dark.blue.navbar button.expand-all:active:before, .dark.blue.navbar .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.blue.navbar button.expand-all:active:hover:before, .dark.blue.navbar form .description, form .dark.blue.navbar .description, .dark.blue.navbar fieldset legend, fieldset .dark.blue.navbar legend, .dark.blue.navbar .secondary-navigation a:active, .secondary-navigation .dark.blue.navbar a:active,
+.dark.blue.navbar .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.blue.navbar a:active,
+.dark.blue.navbar div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.blue.navbar a:active,
+.dark.blue.navbar details .menu-block-title a:active,
+details .menu-block-title .dark.blue.navbar a:active, .dark.navy.navbar.fill .soft, .dark.navy.navbar.fill .accordion-set button.expand-all, .accordion-set .dark.navy.navbar.fill button.expand-all, .dark.navy.navbar.fill .accordion-set button.expand-all:hover:before, .accordion-set .dark.navy.navbar.fill button.expand-all:hover:before, .dark.navy.navbar.fill .layout-cards .card h4, .layout-cards .card .dark.navy.navbar.fill h4, .dark.navy.navbar.fill .layout-cards .card .h4, .layout-cards .card .dark.navy.navbar.fill .h4, .dark.navy.navbar.fill fieldset.semantic > legend:not(.sr-only), .dark.navy.navbar.fill .secondary-navigation a, .secondary-navigation .dark.navy.navbar.fill a,
+.dark.navy.navbar.fill .secondary .menu-block-title a,
+.secondary .menu-block-title .dark.navy.navbar.fill a,
+.dark.navy.navbar.fill div.sidebar .menu-block-title a,
+div.sidebar .menu-block-title .dark.navy.navbar.fill a,
+.dark.navy.navbar.fill details .menu-block-title a,
+details .menu-block-title .dark.navy.navbar.fill a, .dark.navy.navbar.fill .dim, .dark.navy.navbar.fill .accordion-set button.expand-all:before, .accordion-set .dark.navy.navbar.fill button.expand-all:before, .dark.navy.navbar.fill .accordion-set button.expand-all:active, .accordion-set .dark.navy.navbar.fill button.expand-all:active, .dark.navy.navbar.fill .accordion-set button.expand-all:active:hover, .accordion-set .dark.navy.navbar.fill button.expand-all:active:hover, .dark.navy.navbar.fill .accordion-set button.expand-all:active:before, .accordion-set .dark.navy.navbar.fill button.expand-all:active:before, .dark.navy.navbar.fill .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.navy.navbar.fill button.expand-all:active:hover:before, .dark.navy.navbar.fill form .description, form .dark.navy.navbar.fill .description, .dark.navy.navbar.fill fieldset legend, fieldset .dark.navy.navbar.fill legend, .dark.navy.navbar.fill .secondary-navigation a:active, .secondary-navigation .dark.navy.navbar.fill a:active,
+.dark.navy.navbar.fill .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.navy.navbar.fill a:active,
+.dark.navy.navbar.fill div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.navy.navbar.fill a:active,
+.dark.navy.navbar.fill details .menu-block-title a:active,
+details .menu-block-title .dark.navy.navbar.fill a:active, .dark.blue.navbar.fill .soft, .dark.blue.navbar.fill .accordion-set button.expand-all, .accordion-set .dark.blue.navbar.fill button.expand-all, .dark.blue.navbar.fill .accordion-set button.expand-all:hover:before, .accordion-set .dark.blue.navbar.fill button.expand-all:hover:before, .dark.blue.navbar.fill .layout-cards .card h4, .layout-cards .card .dark.blue.navbar.fill h4, .dark.blue.navbar.fill .layout-cards .card .h4, .layout-cards .card .dark.blue.navbar.fill .h4, .dark.blue.navbar.fill fieldset.semantic > legend:not(.sr-only), .dark.blue.navbar.fill .secondary-navigation a, .secondary-navigation .dark.blue.navbar.fill a,
+.dark.blue.navbar.fill .secondary .menu-block-title a,
+.secondary .menu-block-title .dark.blue.navbar.fill a,
+.dark.blue.navbar.fill div.sidebar .menu-block-title a,
+div.sidebar .menu-block-title .dark.blue.navbar.fill a,
+.dark.blue.navbar.fill details .menu-block-title a,
+details .menu-block-title .dark.blue.navbar.fill a, .dark.blue.navbar.fill .dim, .dark.blue.navbar.fill .accordion-set button.expand-all:before, .accordion-set .dark.blue.navbar.fill button.expand-all:before, .dark.blue.navbar.fill .accordion-set button.expand-all:active, .accordion-set .dark.blue.navbar.fill button.expand-all:active, .dark.blue.navbar.fill .accordion-set button.expand-all:active:hover, .accordion-set .dark.blue.navbar.fill button.expand-all:active:hover, .dark.blue.navbar.fill .accordion-set button.expand-all:active:before, .accordion-set .dark.blue.navbar.fill button.expand-all:active:before, .dark.blue.navbar.fill .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.blue.navbar.fill button.expand-all:active:hover:before, .dark.blue.navbar.fill form .description, form .dark.blue.navbar.fill .description, .dark.blue.navbar.fill fieldset legend, fieldset .dark.blue.navbar.fill legend, .dark.blue.navbar.fill .secondary-navigation a:active, .secondary-navigation .dark.blue.navbar.fill a:active,
+.dark.blue.navbar.fill .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.blue.navbar.fill a:active,
+.dark.blue.navbar.fill div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.blue.navbar.fill a:active,
+.dark.blue.navbar.fill details .menu-block-title a:active,
+details .menu-block-title .dark.blue.navbar.fill a:active {
   color: #9db3b8;
 }
 .dark.navy .dim-border, .dark.navy #main article footer, #main article .dark.navy footer, .dark.navy dl.documentation.by-category dd:not(.disabled) + .first-of-category, dl.documentation.by-category .dark.navy dd:not(.disabled) + .first-of-category, .dark.navy hr, .dark.navy article section, article .dark.navy section, .dark.blue .dim-border, .dark.blue #main article footer, #main article .dark.blue footer, .dark.blue dl.documentation.by-category dd:not(.disabled) + .first-of-category, dl.documentation.by-category .dark.blue dd:not(.disabled) + .first-of-category, .dark.blue hr, .dark.blue article section, article .dark.blue section, .dark.navy.navbar .dim-border, .dark.blue.navbar .dim-border, .dark.navy.navbar.fill .dim-border, .dark.blue.navbar.fill .dim-border {
@@ -592,13 +652,43 @@ details .menu-block-title .dark.red a:hover,
 details .menu-block-title .dark.red a:focus, .dark.red.navbar h1, .dark.red.navbar h2, .dark.red.navbar h3, .dark.red.navbar h4, .dark.red.navbar h5, .dark.red.navbar h6, .dark.red.navbar .h1, .dark.red.navbar .h2, .dark.red.navbar .h3, .dark.red.navbar .h4, .dark.red.navbar .h5, .dark.red.navbar .h6, .dark.red.navbar label, .dark.red.navbar th, .dark.red.navbar code, .dark.red.navbar .base, .dark.red.navbar.fill h1, .dark.red.navbar.fill h2, .dark.red.navbar.fill h3, .dark.red.navbar.fill h4, .dark.red.navbar.fill h5, .dark.red.navbar.fill h6, .dark.red.navbar.fill .h1, .dark.red.navbar.fill .h2, .dark.red.navbar.fill .h3, .dark.red.navbar.fill .h4, .dark.red.navbar.fill .h5, .dark.red.navbar.fill .h6, .dark.red.navbar.fill label, .dark.red.navbar.fill th, .dark.red.navbar.fill code, .dark.red.navbar.fill .base {
   color: #ffebeb;
 }
-.dark.red p.intro, .dark.red .soft, .dark.red .accordion-set button.expand-all, .accordion-set .dark.red button.expand-all, .dark.red .layout-cards .card h4, .layout-cards .card .dark.red h4, .dark.red .layout-cards .card .h4, .layout-cards .card .dark.red .h4, .dark.red .secondary-navigation a, .secondary-navigation .dark.red a,
+.dark.red p.intro, .dark.red .soft, .dark.red .accordion-set button.expand-all, .accordion-set .dark.red button.expand-all, .dark.red .accordion-set button.expand-all:hover:before, .accordion-set .dark.red button.expand-all:hover:before, .dark.red .layout-cards .card h4, .layout-cards .card .dark.red h4, .dark.red .layout-cards .card .h4, .layout-cards .card .dark.red .h4, .dark.red fieldset.semantic > legend:not(.sr-only), .dark.red .secondary-navigation a, .secondary-navigation .dark.red a,
 .dark.red .secondary .menu-block-title a,
 .secondary .menu-block-title .dark.red a,
 .dark.red div.sidebar .menu-block-title a,
 div.sidebar .menu-block-title .dark.red a,
 .dark.red details .menu-block-title a,
-details .menu-block-title .dark.red a, .dark.red .smallprint, .dark.red dl.documentation dd, dl.documentation .dark.red dd, .dark.red .dim, .dark.red .accordion-set button.expand-all:before, .accordion-set .dark.red button.expand-all:before, .dark.red fieldset legend, fieldset .dark.red legend, .dark.red form .description, form .dark.red .description, .dark.red.navbar p.intro, .dark.red.navbar .soft, .dark.red.navbar .dim, .dark.red.navbar.fill p.intro, .dark.red.navbar.fill .soft, .dark.red.navbar.fill .dim {
+details .menu-block-title .dark.red a, .dark.red .smallprint, .dark.red dl.documentation dd, dl.documentation .dark.red dd, .dark.red .dim, .dark.red .accordion-set button.expand-all:before, .accordion-set .dark.red button.expand-all:before, .dark.red .accordion-set button.expand-all:active, .accordion-set .dark.red button.expand-all:active, .dark.red .accordion-set button.expand-all:active:hover, .accordion-set .dark.red button.expand-all:active:hover, .dark.red .accordion-set button.expand-all:active:before, .accordion-set .dark.red button.expand-all:active:before, .dark.red .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.red button.expand-all:active:hover:before, .dark.red form .description, form .dark.red .description, .dark.red fieldset legend, fieldset .dark.red legend, .dark.red .secondary-navigation a:active, .secondary-navigation .dark.red a:active,
+.dark.red .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.red a:active,
+.dark.red div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.red a:active,
+.dark.red details .menu-block-title a:active,
+details .menu-block-title .dark.red a:active, .dark.red.navbar p.intro, .dark.red.navbar .soft, .dark.red.navbar .accordion-set button.expand-all, .accordion-set .dark.red.navbar button.expand-all, .dark.red.navbar .accordion-set button.expand-all:hover:before, .accordion-set .dark.red.navbar button.expand-all:hover:before, .dark.red.navbar .layout-cards .card h4, .layout-cards .card .dark.red.navbar h4, .dark.red.navbar .layout-cards .card .h4, .layout-cards .card .dark.red.navbar .h4, .dark.red.navbar fieldset.semantic > legend:not(.sr-only), .dark.red.navbar .secondary-navigation a, .secondary-navigation .dark.red.navbar a,
+.dark.red.navbar .secondary .menu-block-title a,
+.secondary .menu-block-title .dark.red.navbar a,
+.dark.red.navbar div.sidebar .menu-block-title a,
+div.sidebar .menu-block-title .dark.red.navbar a,
+.dark.red.navbar details .menu-block-title a,
+details .menu-block-title .dark.red.navbar a, .dark.red.navbar .dim, .dark.red.navbar .accordion-set button.expand-all:before, .accordion-set .dark.red.navbar button.expand-all:before, .dark.red.navbar .accordion-set button.expand-all:active, .accordion-set .dark.red.navbar button.expand-all:active, .dark.red.navbar .accordion-set button.expand-all:active:hover, .accordion-set .dark.red.navbar button.expand-all:active:hover, .dark.red.navbar .accordion-set button.expand-all:active:before, .accordion-set .dark.red.navbar button.expand-all:active:before, .dark.red.navbar .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.red.navbar button.expand-all:active:hover:before, .dark.red.navbar form .description, form .dark.red.navbar .description, .dark.red.navbar fieldset legend, fieldset .dark.red.navbar legend, .dark.red.navbar .secondary-navigation a:active, .secondary-navigation .dark.red.navbar a:active,
+.dark.red.navbar .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.red.navbar a:active,
+.dark.red.navbar div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.red.navbar a:active,
+.dark.red.navbar details .menu-block-title a:active,
+details .menu-block-title .dark.red.navbar a:active, .dark.red.navbar.fill p.intro, .dark.red.navbar.fill .soft, .dark.red.navbar.fill .accordion-set button.expand-all, .accordion-set .dark.red.navbar.fill button.expand-all, .dark.red.navbar.fill .accordion-set button.expand-all:hover:before, .accordion-set .dark.red.navbar.fill button.expand-all:hover:before, .dark.red.navbar.fill .layout-cards .card h4, .layout-cards .card .dark.red.navbar.fill h4, .dark.red.navbar.fill .layout-cards .card .h4, .layout-cards .card .dark.red.navbar.fill .h4, .dark.red.navbar.fill fieldset.semantic > legend:not(.sr-only), .dark.red.navbar.fill .secondary-navigation a, .secondary-navigation .dark.red.navbar.fill a,
+.dark.red.navbar.fill .secondary .menu-block-title a,
+.secondary .menu-block-title .dark.red.navbar.fill a,
+.dark.red.navbar.fill div.sidebar .menu-block-title a,
+div.sidebar .menu-block-title .dark.red.navbar.fill a,
+.dark.red.navbar.fill details .menu-block-title a,
+details .menu-block-title .dark.red.navbar.fill a, .dark.red.navbar.fill .dim, .dark.red.navbar.fill .accordion-set button.expand-all:before, .accordion-set .dark.red.navbar.fill button.expand-all:before, .dark.red.navbar.fill .accordion-set button.expand-all:active, .accordion-set .dark.red.navbar.fill button.expand-all:active, .dark.red.navbar.fill .accordion-set button.expand-all:active:hover, .accordion-set .dark.red.navbar.fill button.expand-all:active:hover, .dark.red.navbar.fill .accordion-set button.expand-all:active:before, .accordion-set .dark.red.navbar.fill button.expand-all:active:before, .dark.red.navbar.fill .accordion-set button.expand-all:active:hover:before, .accordion-set .dark.red.navbar.fill button.expand-all:active:hover:before, .dark.red.navbar.fill form .description, form .dark.red.navbar.fill .description, .dark.red.navbar.fill fieldset legend, fieldset .dark.red.navbar.fill legend, .dark.red.navbar.fill .secondary-navigation a:active, .secondary-navigation .dark.red.navbar.fill a:active,
+.dark.red.navbar.fill .secondary .menu-block-title a:active,
+.secondary .menu-block-title .dark.red.navbar.fill a:active,
+.dark.red.navbar.fill div.sidebar .menu-block-title a:active,
+div.sidebar .menu-block-title .dark.red.navbar.fill a:active,
+.dark.red.navbar.fill details .menu-block-title a:active,
+details .menu-block-title .dark.red.navbar.fill a:active {
   color: #eecdcd;
 }
 .dark.red .dim-border, .dark.red #main article footer, #main article .dark.red footer, .dark.red dl.documentation.by-category dd:not(.disabled) + .first-of-category, dl.documentation.by-category .dark.red dd:not(.disabled) + .first-of-category, .dark.red hr, .dark.red article section, article .dark.red section, .dark.red.navbar .dim-border, .dark.red.navbar.fill .dim-border {
@@ -1499,6 +1589,102 @@ a figcaption, a .caption {
   }
 }
 
+.square-img {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.media-backdrop {
+  position: relative;
+}
+.media-backdrop.dark[class*=backdrop-overlay] {
+  color: #e8e8e8;
+}
+.media-backdrop.dark[class*=backdrop-overlay] .intro {
+  color: #ddd;
+}
+.media-backdrop > :not(#skipnav):not(.cu-search):not(img):not(video) {
+  z-index: 1;
+}
+.media-backdrop > img, .media-backdrop > video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media-backdrop.backdrop-overlay:after {
+  content: "";
+  background: rgba(255, 255, 255, 0.86);
+  z-index: 0;
+}
+.media-backdrop.backdrop-overlay.dark:after {
+  background: rgba(0, 0, 0, 0.7);
+}
+.media-backdrop.backdrop-gradient:after {
+  content: "";
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92) 10%, rgba(255, 255, 255, 0.1) 100%);
+  z-index: 0;
+}
+.media-backdrop.backdrop-gradient.to-top:after {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.92) 10%, rgba(255, 255, 255, 0.1) 100%);
+}
+.media-backdrop.backdrop-gradient.dark:after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.1) 100%);
+}
+.media-backdrop.backdrop-gradient.dark.to-top:after {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.1) 100%);
+}
+.media-backdrop .pause-container {
+  display: flex;
+  justify-content: flex-end;
+  position: absolute;
+  top: auto;
+  right: 0;
+  bottom: 15px;
+  left: 0;
+  z-index: 5;
+}
+@media (min-width: 1024px) {
+  .media-backdrop .pause-container {
+    bottom: 25px;
+  }
+}
+@media (min-width: 1200px) {
+  .media-backdrop .pause-container {
+    bottom: 50px;
+  }
+}
+.container .media-backdrop .pause-container {
+  bottom: 15px;
+}
+.container .media-backdrop .pause-container .button-pause {
+  margin-right: 15px;
+}
+.media-backdrop .button-pause {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.2) url("../images/ui/video/icon_pause.svg") 50% 50% no-repeat;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 200em;
+}
+.media-backdrop .button-pause.paused {
+  background-image: url("../images/ui/video/icon_play.svg");
+}
+.media-backdrop .button-pause:hover, .media-backdrop .button-pause:focus {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+.media-backdrop .button-pause:active {
+  background-color: rgb(0, 0, 0);
+  opacity: 0.6;
+}
+
 .responsive-banner {
   width: 100%;
   aspect-ratio: 10/3;
@@ -1581,7 +1767,7 @@ a figcaption, a .caption {
     min-height: 240px;
   }
 }
-#header:has(.responsive-banner:last-child) {
+#header:has(.responsive-banner:last-child), #header:has(+ main > article > .responsive-banner:first-child) {
   border-bottom: 0;
 }
 
@@ -2059,6 +2245,10 @@ table.sectioned tbody:before {
 }
 .dark .pill {
   color: #ddd;
+}
+
+ul.panel, ol.panel {
+  list-style: none;
 }
 
 a.pill, button.pill, .pill[role=button] {
@@ -2599,7 +2789,6 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
 #header.photo {
   background: #222 no-repeat 50% 35%;
   background-size: cover;
-  color: #dedede;
   border-bottom: 0;
   position: relative;
 }
@@ -2608,7 +2797,31 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   background: linear-gradient(45deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 100%);
 }
 #header.photo .cu-header {
+  background: linear-gradient(45deg, rgba(254, 254, 254, 0.85) 0%, rgba(254, 254, 254, 0.75) 100%);
+}
+#header.photo.dark {
+  color: #dedede;
+}
+#header.photo.dark .cu-header {
   background: linear-gradient(to bottom, rgba(34, 34, 34, 0.9) 0%, rgba(34, 34, 34, 0.6) 100%);
+}
+@media (max-width: 767px) {
+  #header.photo {
+    color: #dedede;
+  }
+  #header.photo .site-title {
+    color: #fff;
+  }
+  #header.photo .site-branding a {
+    color: #fff;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+  }
+  #header.photo .site-branding a:hover, #header.photo .site-branding a:focus {
+    text-decoration-color: rgba(255, 255, 255, 0.7);
+  }
+  #header.photo .site-branding a:active {
+    text-decoration-color: rgba(255, 255, 255, 0.5);
+  }
 }
 @media (min-width: 768px) {
   #header.photo:not(.secondary):not(.cds-slider) {
@@ -2712,11 +2925,15 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   font-size: 24px;
   min-height: 0vw;
   font-size: clamp(24px, 4.25vw, 48px);
+  color: #000;
 }
 @media (min-width: 768px) {
   #header .site-title {
     margin-left: -2px;
   }
+}
+#header.dark .site-title {
+  color: #fff;
 }
 #header .site-subtitle {
   margin: 0;
@@ -2894,6 +3111,9 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   background: linear-gradient(to right, rgba(34, 34, 34, 0) 5%, rgba(34, 34, 34, 0.6) 25%, rgba(34, 34, 34, 0.6) 75%, rgba(34, 34, 34, 0) 95%);
 }
 .photo .cu-header .navbar.fill-gradient {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.65) 5%, rgba(0, 0, 0, 0.75) 25%, rgba(0, 0, 0, 0.75) 75%, rgba(0, 0, 0, 0.65) 95%);
+}
+.photo.dark .cu-header .navbar.fill-gradient {
   background: linear-gradient(to right, rgba(34, 34, 34, 0) 5%, rgba(34, 34, 34, 0.6) 25%, rgba(34, 34, 34, 0.6) 75%, rgba(34, 34, 34, 0) 95%);
 }
 .navbar.nav-right .container > ul, .navbar.nav-right > ul {
@@ -3176,11 +3396,11 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   }
 }
 .navbar.red > ul > li:hover > a, .navbar.red > ul > li:focus-within > a, .navbar.red > .container > ul > li:hover > a, .navbar.red > .container > ul > li:focus-within > a {
-  background: rgba(0, 0, 0, 0.07);
+  background: rgba(0, 0, 0, 0.09);
 }
 @media (min-width: 960px) {
   .navbar.red > ul > li.current_page_ancestor > a, .navbar.red > ul > li.current_page_item > a, .navbar.red > ul > li.menu-item--active-trail > a, .navbar.red > .container > ul > li.current_page_ancestor > a, .navbar.red > .container > ul > li.current_page_item > a, .navbar.red > .container > ul > li.menu-item--active-trail > a {
-    background: rgba(0, 0, 0, 0.07);
+    background: rgba(0, 0, 0, 0.09);
   }
 }
 @media (max-width: 959px) {
@@ -3192,10 +3412,10 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   color: #fff;
 }
 .navbar.red > ul > li > a:hover, .navbar.red > ul > li > a:focus, .navbar.red > .container > ul > li > a:hover, .navbar.red > .container > ul > li > a:focus {
-  background: rgba(0, 0, 0, 0.09);
+  background: rgba(0, 0, 0, 0.12);
 }
 .navbar.red > ul > li > a:active, .navbar.red > .container > ul > li > a:active {
-  background: rgba(0, 0, 0, 0.13);
+  background: rgba(0, 0, 0, 0.16);
 }
 .navbar ul ul {
   display: block;
@@ -3235,6 +3455,22 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
 }
 .navbar.dark ul ul ul {
   box-shadow: inset 0 0 0 1px #515151, 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.navbar.dark.blue ul ul {
+  background: #0e4455;
+  box-shadow: inset 1px 0 0 0 #375c6e, inset -1px 0 0 0 #375c6e, inset 0 -1px 0 0 #375c6e, 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+.navbar.dark.blue ul ul ul {
+  box-shadow: inset 0 0 0 1px #375c6e, 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.navbar.dark.red ul ul {
+  background: #39302e;
+  box-shadow: inset 1px 0 0 0 #594e4e, inset -1px 0 0 0 #594e4e, inset 0 -1px 0 0 #594e4e, 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+.navbar.dark.red ul ul ul {
+  box-shadow: inset 0 0 0 1px #594e4e, 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .navbar ul ul > li {
@@ -3313,6 +3549,9 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   .navbar.dropdown-menu:not(#main-navigation):not(.dark) .mobile-submenu-toggle:active {
     background-color: rgba(68, 68, 68, 0.8);
   }
+  .navbar.dropdown-menu:not(#main-navigation):not(.dark) .open > .mobile-submenu-toggle {
+    background-color: #006699;
+  }
   .dark .navbar.dropdown-menu:not(#main-navigation).dark {
     background: none;
   }
@@ -3324,6 +3563,15 @@ h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child, .h2:l
   }
   .navbar.dropdown-menu:not(#main-navigation).dark .mobile-submenu-toggle:active {
     background-color: rgba(102, 102, 102, 0.7);
+  }
+  .navbar.dropdown-menu:not(#main-navigation).dark .open > .mobile-submenu-toggle {
+    background-color: #006699;
+  }
+  .navbar.dropdown-menu:not(#main-navigation).dark.blue, .navbar.dropdown-menu:not(#main-navigation).dark.navy {
+    background: #062c38 !important;
+  }
+  .navbar.dropdown-menu:not(#main-navigation).dark.red {
+    background: #370b0b !important;
   }
   .navbar.dropdown-menu:not(#main-navigation) ul ul {
     display: none !important;
@@ -3771,12 +4019,15 @@ details .menu-block-title {
 }
 
 .dark #cu-header form input[type=text], .dark #cu-header form input[type=search],
-#cu-header .dark form input[type=text], #cu-header .dark form input[type=search] {
+#cu-header .dark form input[type=text], #cu-header .dark form input[type=search],
+.photo #cu-header form input[type=text], .photo #cu-header form input[type=search] {
   background: rgba(255, 255, 255, 0.35);
 }
 .dark #cu-header form input[type=text]:focus, .dark #cu-header form input[type=text].filled, .dark #cu-header form input[type=search]:focus, .dark #cu-header form input[type=search].filled,
 #cu-header .dark form input[type=text]:focus,
-#cu-header .dark form input[type=text].filled, #cu-header .dark form input[type=search]:focus, #cu-header .dark form input[type=search].filled {
+#cu-header .dark form input[type=text].filled, #cu-header .dark form input[type=search]:focus, #cu-header .dark form input[type=search].filled,
+.photo #cu-header form input[type=text]:focus,
+.photo #cu-header form input[type=text].filled, .photo #cu-header form input[type=search]:focus, .photo #cu-header form input[type=search].filled {
   background: rgba(255, 255, 255, 0.8);
 }
 
@@ -3889,7 +4140,7 @@ details .menu-block-title {
   margin-left: 1.4em;
 }
 @media (min-width: 600px) {
-  #cu-search label.sr-only, #cu-search .cds-slider .campaign-nav label.num, .cds-slider .campaign-nav #cu-search label.num, .cu-search label.sr-only, .cu-search .cds-slider .campaign-nav label.num, .cds-slider .campaign-nav .cu-search label.num {
+  #cu-search label.sr-only, .cu-search label.sr-only {
     position: unset;
     width: unset;
     overflow: unset;
@@ -3951,6 +4202,14 @@ details .menu-block-title {
 @media (max-width: 959px) {
   .cu-header > .navbar-tall.dark + .container .buttons button:not(:hover):not(:active):not(.open), .cu-header > .navbar-logo.dark + .container .buttons button:not(:hover):not(:active):not(.open), .cu-header > .navbar-search.dark + .container .buttons button:not(:hover):not(:active):not(.open) {
     background-color: rgba(255, 255, 255, 0.07);
+  }
+}
+#header.photo:not(.dark) .cu-header .buttons button:not(:hover):not(:active):not(.open) {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+@media (min-width: 768px) {
+  #header.photo:not(.dark) .cu-header .buttons button:not(:hover):not(:active):not(.open) {
+    background-color: rgba(0, 0, 0, 0.35);
   }
 }
 .cu-header > .navbar-tall.dark.red + .container .buttons button:not(:hover):not(:active):not(.open), .cu-header > .navbar-logo.dark.red + .container .buttons button:not(:hover):not(:active):not(.open), .cu-header > .navbar-search.dark.red + .container .buttons button:not(:hover):not(:active):not(.open) {
@@ -4127,7 +4386,7 @@ form {
   font-size: 16px;
   margin: 0 0 1.5em;
 }
-form .flex, form .metadata-set, form .layout-cards .cards, .layout-cards form .cards {
+form .flex {
   margin-left: -10px;
   margin-right: -10px;
 }
@@ -4190,19 +4449,15 @@ fieldset.semantic > legend:not(.sr-only) {
 .form-actions:last-child {
   margin-bottom: 0;
 }
-.flex > .form-item, .metadata-set > .form-item, .layout-cards .cards > .form-item,
-.flex > .form-actions,
-.metadata-set > .form-actions,
-.layout-cards .cards > .form-actions {
+.flex > .form-item,
+.flex > .form-actions {
   width: 100%;
   padding-left: 10px;
   padding-right: 10px;
 }
 @media (min-width: 768px) {
-  .flex > .form-item, .metadata-set > .form-item, .layout-cards .cards > .form-item,
-  .flex > .form-actions,
-  .metadata-set > .form-actions,
-  .layout-cards .cards > .form-actions {
+  .flex > .form-item,
+  .flex > .form-actions {
     width: auto;
     margin-bottom: 1em;
     align-self: flex-end;
@@ -4216,7 +4471,7 @@ fieldset.semantic > legend:not(.sr-only) {
 .form-actions {
   margin-top: 1.65em;
 }
-.flex > .form-actions, .metadata-set > .form-actions, .layout-cards .cards > .form-actions {
+.flex > .form-actions {
   margin-top: 0.65em;
 }
 
@@ -4290,253 +4545,49 @@ textarea {
   height: 2em;
   box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.1);
 }
-input[type=text].small, input[type=text].pager, .layout-cards .card input[type=text].summary, .layout-cards .card input[type=text].h4, input[type=text].smallprint, input[type=text].caption, form input[type=text].description, input[type=text].mini, .block-callout input[type=text].badge, input[type=text].metadata-set, input[type=text].ui-tooltip, .layout-cards input[type=text].badge, .responsive-banner input[type=text].caption, input[type=text].pill, .small input[type=text], .pager input[type=text], details.classic input[type=text], .accordion-set.classic details input[type=text], details.simple input[type=text], .accordion-set.simple details input[type=text], details.compact input[type=text], .accordion-set.compact details input[type=text], .layout-cards .card .summary input[type=text], .layout-cards .card h4 input[type=text], .layout-cards .card .h4 input[type=text], .smallprint input[type=text], dl.documentation dd input[type=text], figcaption input[type=text], .caption input[type=text], .secondary-navigation ul ul ul li input[type=text], .menu-block-title + .secondary-navigation ul ul li input[type=text], form .description input[type=text], fieldset legend input[type=text], .mini input[type=text], .block-callout .badge input[type=text], .metadata-set input[type=text], .ui-tooltip input[type=text], .layout-cards .badge input[type=text], .responsive-banner figcaption input[type=text], .responsive-banner .caption input[type=text], .pill input[type=text],
+input[type=text].small, form input[type=text].description, input[type=text].mini, .small input[type=text], form .description input[type=text], fieldset legend input[type=text], .mini input[type=text],
 input[type=password].small,
-input[type=password].pager,
-.layout-cards .card input[type=password].summary,
-.layout-cards .card input[type=password].h4,
-input[type=password].smallprint,
-input[type=password].caption,
 form input[type=password].description,
 input[type=password].mini,
-.block-callout input[type=password].badge,
-input[type=password].metadata-set,
-input[type=password].ui-tooltip,
-.layout-cards input[type=password].badge,
-.responsive-banner input[type=password].caption,
-input[type=password].pill,
 .small input[type=password],
-.pager input[type=password],
-details.classic input[type=password],
-.accordion-set.classic details input[type=password],
-details.simple input[type=password],
-.accordion-set.simple details input[type=password],
-details.compact input[type=password],
-.accordion-set.compact details input[type=password],
-.layout-cards .card .summary input[type=password],
-.layout-cards .card h4 input[type=password],
-.layout-cards .card .h4 input[type=password],
-.smallprint input[type=password],
-dl.documentation dd input[type=password],
-figcaption input[type=password],
-.caption input[type=password],
-.secondary-navigation ul ul ul li input[type=password],
-.menu-block-title + .secondary-navigation ul ul li input[type=password],
 form .description input[type=password],
 fieldset legend input[type=password],
 .mini input[type=password],
-.block-callout .badge input[type=password],
-.metadata-set input[type=password],
-.ui-tooltip input[type=password],
-.layout-cards .badge input[type=password],
-.responsive-banner figcaption input[type=password],
-.responsive-banner .caption input[type=password],
-.pill input[type=password],
 input[type=email].small,
-input[type=email].pager,
-.layout-cards .card input[type=email].summary,
-.layout-cards .card input[type=email].h4,
-input[type=email].smallprint,
-input[type=email].caption,
 form input[type=email].description,
 input[type=email].mini,
-.block-callout input[type=email].badge,
-input[type=email].metadata-set,
-input[type=email].ui-tooltip,
-.layout-cards input[type=email].badge,
-.responsive-banner input[type=email].caption,
-input[type=email].pill,
 .small input[type=email],
-.pager input[type=email],
-details.classic input[type=email],
-.accordion-set.classic details input[type=email],
-details.simple input[type=email],
-.accordion-set.simple details input[type=email],
-details.compact input[type=email],
-.accordion-set.compact details input[type=email],
-.layout-cards .card .summary input[type=email],
-.layout-cards .card h4 input[type=email],
-.layout-cards .card .h4 input[type=email],
-.smallprint input[type=email],
-dl.documentation dd input[type=email],
-figcaption input[type=email],
-.caption input[type=email],
-.secondary-navigation ul ul ul li input[type=email],
-.menu-block-title + .secondary-navigation ul ul li input[type=email],
 form .description input[type=email],
 fieldset legend input[type=email],
 .mini input[type=email],
-.block-callout .badge input[type=email],
-.metadata-set input[type=email],
-.ui-tooltip input[type=email],
-.layout-cards .badge input[type=email],
-.responsive-banner figcaption input[type=email],
-.responsive-banner .caption input[type=email],
-.pill input[type=email],
 input[type=url].small,
-input[type=url].pager,
-.layout-cards .card input[type=url].summary,
-.layout-cards .card input[type=url].h4,
-input[type=url].smallprint,
-input[type=url].caption,
 form input[type=url].description,
 input[type=url].mini,
-.block-callout input[type=url].badge,
-input[type=url].metadata-set,
-input[type=url].ui-tooltip,
-.layout-cards input[type=url].badge,
-.responsive-banner input[type=url].caption,
-input[type=url].pill,
 .small input[type=url],
-.pager input[type=url],
-details.classic input[type=url],
-.accordion-set.classic details input[type=url],
-details.simple input[type=url],
-.accordion-set.simple details input[type=url],
-details.compact input[type=url],
-.accordion-set.compact details input[type=url],
-.layout-cards .card .summary input[type=url],
-.layout-cards .card h4 input[type=url],
-.layout-cards .card .h4 input[type=url],
-.smallprint input[type=url],
-dl.documentation dd input[type=url],
-figcaption input[type=url],
-.caption input[type=url],
-.secondary-navigation ul ul ul li input[type=url],
-.menu-block-title + .secondary-navigation ul ul li input[type=url],
 form .description input[type=url],
 fieldset legend input[type=url],
 .mini input[type=url],
-.block-callout .badge input[type=url],
-.metadata-set input[type=url],
-.ui-tooltip input[type=url],
-.layout-cards .badge input[type=url],
-.responsive-banner figcaption input[type=url],
-.responsive-banner .caption input[type=url],
-.pill input[type=url],
 input[type=search].small,
-input[type=search].pager,
-.layout-cards .card input[type=search].summary,
-.layout-cards .card input[type=search].h4,
-input[type=search].smallprint,
-input[type=search].caption,
 form input[type=search].description,
 input[type=search].mini,
-.block-callout input[type=search].badge,
-input[type=search].metadata-set,
-input[type=search].ui-tooltip,
-.layout-cards input[type=search].badge,
-.responsive-banner input[type=search].caption,
-input[type=search].pill,
 .small input[type=search],
-.pager input[type=search],
-details.classic input[type=search],
-.accordion-set.classic details input[type=search],
-details.simple input[type=search],
-.accordion-set.simple details input[type=search],
-details.compact input[type=search],
-.accordion-set.compact details input[type=search],
-.layout-cards .card .summary input[type=search],
-.layout-cards .card h4 input[type=search],
-.layout-cards .card .h4 input[type=search],
-.smallprint input[type=search],
-dl.documentation dd input[type=search],
-figcaption input[type=search],
-.caption input[type=search],
-.secondary-navigation ul ul ul li input[type=search],
-.menu-block-title + .secondary-navigation ul ul li input[type=search],
 form .description input[type=search],
 fieldset legend input[type=search],
 .mini input[type=search],
-.block-callout .badge input[type=search],
-.metadata-set input[type=search],
-.ui-tooltip input[type=search],
-.layout-cards .badge input[type=search],
-.responsive-banner figcaption input[type=search],
-.responsive-banner .caption input[type=search],
-.pill input[type=search],
 input[type=tel].small,
-input[type=tel].pager,
-.layout-cards .card input[type=tel].summary,
-.layout-cards .card input[type=tel].h4,
-input[type=tel].smallprint,
-input[type=tel].caption,
 form input[type=tel].description,
 input[type=tel].mini,
-.block-callout input[type=tel].badge,
-input[type=tel].metadata-set,
-input[type=tel].ui-tooltip,
-.layout-cards input[type=tel].badge,
-.responsive-banner input[type=tel].caption,
-input[type=tel].pill,
 .small input[type=tel],
-.pager input[type=tel],
-details.classic input[type=tel],
-.accordion-set.classic details input[type=tel],
-details.simple input[type=tel],
-.accordion-set.simple details input[type=tel],
-details.compact input[type=tel],
-.accordion-set.compact details input[type=tel],
-.layout-cards .card .summary input[type=tel],
-.layout-cards .card h4 input[type=tel],
-.layout-cards .card .h4 input[type=tel],
-.smallprint input[type=tel],
-dl.documentation dd input[type=tel],
-figcaption input[type=tel],
-.caption input[type=tel],
-.secondary-navigation ul ul ul li input[type=tel],
-.menu-block-title + .secondary-navigation ul ul li input[type=tel],
 form .description input[type=tel],
 fieldset legend input[type=tel],
 .mini input[type=tel],
-.block-callout .badge input[type=tel],
-.metadata-set input[type=tel],
-.ui-tooltip input[type=tel],
-.layout-cards .badge input[type=tel],
-.responsive-banner figcaption input[type=tel],
-.responsive-banner .caption input[type=tel],
-.pill input[type=tel],
 textarea.small,
-textarea.pager,
-.layout-cards .card textarea.summary,
-.layout-cards .card textarea.h4,
-textarea.smallprint,
-textarea.caption,
 form textarea.description,
 textarea.mini,
-.block-callout textarea.badge,
-textarea.metadata-set,
-textarea.ui-tooltip,
-.layout-cards textarea.badge,
-.responsive-banner textarea.caption,
-textarea.pill,
 .small textarea,
-.pager textarea,
-details.classic textarea,
-.accordion-set.classic details textarea,
-details.simple textarea,
-.accordion-set.simple details textarea,
-details.compact textarea,
-.accordion-set.compact details textarea,
-.layout-cards .card .summary textarea,
-.layout-cards .card h4 textarea,
-.layout-cards .card .h4 textarea,
-.smallprint textarea,
-dl.documentation dd textarea,
-figcaption textarea,
-.caption textarea,
-.secondary-navigation ul ul ul li textarea,
-.menu-block-title + .secondary-navigation ul ul li textarea,
 form .description textarea,
 fieldset legend textarea,
-.mini textarea,
-.block-callout .badge textarea,
-.metadata-set textarea,
-.ui-tooltip textarea,
-.layout-cards .badge textarea,
-.responsive-banner figcaption textarea,
-.responsive-banner .caption textarea,
-.pill textarea {
+.mini textarea {
   font-size: 16px !important;
 }
 input[type=text]:focus,
@@ -4952,22 +5003,9 @@ a.link-button {
   min-width: 6em;
 }
 
-.mini button, .block-callout .badge button, .metadata-set button, .ui-tooltip button, .layout-cards .badge button, .responsive-banner figcaption button, .responsive-banner .caption button, .pill button, button.mini, .block-callout button.badge, button.metadata-set, button.ui-tooltip, .layout-cards button.badge, .responsive-banner button.caption, button.pill,
-.mini form input,
-.block-callout .badge form input,
-.metadata-set form input,
-.ui-tooltip form input,
-.layout-cards .badge form input,
-.responsive-banner figcaption form input,
-.responsive-banner .caption form input,
-.pill form input, form.mini input, .block-callout form.badge input, form.metadata-set input, form.ui-tooltip input, .layout-cards form.badge input, .responsive-banner form.caption input, form.pill input, form input.mini, form .block-callout input.badge, .block-callout form input.badge, form input.metadata-set, form input.ui-tooltip, form .layout-cards input.badge, .layout-cards form input.badge, form .responsive-banner input.caption, .responsive-banner form input.caption, form input.pill,
-a.link-button.mini,
-.block-callout a.link-button.badge,
-a.link-button.metadata-set,
-a.link-button.ui-tooltip,
-.layout-cards a.link-button.badge,
-.responsive-banner a.link-button.caption,
-a.link-button.pill, .mini a.link-button, .block-callout .badge a.link-button, .metadata-set a.link-button, .ui-tooltip a.link-button, .layout-cards .badge a.link-button, .responsive-banner figcaption a.link-button, .responsive-banner .caption a.link-button, .pill a.link-button {
+.mini button, button.mini,
+.mini form input, form.mini input, form input.mini,
+a.link-button.mini, .mini a.link-button {
   min-width: unset;
 }
 
@@ -4982,7 +5020,6 @@ a.link-button {
   -webkit-appearance: none;
   appearance: none;
   text-decoration: none;
-  white-space: nowrap;
   margin: 0;
   padding: 0.4em 1.25em 0.45em;
   background: #006699;
@@ -5396,229 +5433,59 @@ a.link-button.tint:active {
 .dark a.link-button.tint:active {
   color: #d4d4d4;
 }
-form button.small, form button.pager, form .layout-cards .card button.summary, .layout-cards .card form button.summary, form .layout-cards .card button.h4, .layout-cards .card form button.h4, form button.smallprint, form button.caption, form button.description, .small form button, .pager form button, details.classic form button, .accordion-set.classic details form button, details.simple form button, .accordion-set.simple details form button, details.compact form button, .accordion-set.compact details form button, .layout-cards .card .summary form button, .layout-cards .card h4 form button, .layout-cards .card .h4 form button, .smallprint form button, dl.documentation dd form button, figcaption form button, .caption form button, .secondary-navigation ul ul ul li form button, .menu-block-title + .secondary-navigation ul ul li form button, form .description form button, fieldset legend form button,
+form button.small, form button.description, .small form button, form .description form button, fieldset legend form button,
 button.button.small,
-button.button.pager,
-.layout-cards .card button.button.summary,
-.layout-cards .card button.button.h4,
-button.button.smallprint,
-button.button.caption,
 .small button.button,
-.pager button.button,
-details.classic button.button,
-.accordion-set.classic details button.button,
-details.simple button.button,
-.accordion-set.simple details button.button,
-details.compact button.button,
-.accordion-set.compact details button.button,
-.layout-cards .card .summary button.button,
-.layout-cards .card h4 button.button,
-.layout-cards .card .h4 button.button,
-.smallprint button.button,
-dl.documentation dd button.button,
-figcaption button.button,
-.caption button.button,
-.secondary-navigation ul ul ul li button.button,
-.menu-block-title + .secondary-navigation ul ul li button.button,
 form .description button.button,
 fieldset legend button.button,
 input[type=button].small,
-input[type=button].pager,
-.layout-cards .card input[type=button].summary,
-.layout-cards .card input[type=button].h4,
-input[type=button].smallprint,
-input[type=button].caption,
 form input[type=button].description,
 .small input[type=button],
-.pager input[type=button],
-details.classic input[type=button],
-.accordion-set.classic details input[type=button],
-details.simple input[type=button],
-.accordion-set.simple details input[type=button],
-details.compact input[type=button],
-.accordion-set.compact details input[type=button],
-.layout-cards .card .summary input[type=button],
-.layout-cards .card h4 input[type=button],
-.layout-cards .card .h4 input[type=button],
-.smallprint input[type=button],
-dl.documentation dd input[type=button],
-figcaption input[type=button],
-.caption input[type=button],
-.secondary-navigation ul ul ul li input[type=button],
-.menu-block-title + .secondary-navigation ul ul li input[type=button],
 form .description input[type=button],
 fieldset legend input[type=button],
 input[type=submit].small,
-input[type=submit].pager,
-.layout-cards .card input[type=submit].summary,
-.layout-cards .card input[type=submit].h4,
-input[type=submit].smallprint,
-input[type=submit].caption,
 form input[type=submit].description,
 .small input[type=submit],
-.pager input[type=submit],
-details.classic input[type=submit],
-.accordion-set.classic details input[type=submit],
-details.simple input[type=submit],
-.accordion-set.simple details input[type=submit],
-details.compact input[type=submit],
-.accordion-set.compact details input[type=submit],
-.layout-cards .card .summary input[type=submit],
-.layout-cards .card h4 input[type=submit],
-.layout-cards .card .h4 input[type=submit],
-.smallprint input[type=submit],
-dl.documentation dd input[type=submit],
-figcaption input[type=submit],
-.caption input[type=submit],
-.secondary-navigation ul ul ul li input[type=submit],
-.menu-block-title + .secondary-navigation ul ul li input[type=submit],
 form .description input[type=submit],
 fieldset legend input[type=submit],
 input[type=reset].small,
-input[type=reset].pager,
-.layout-cards .card input[type=reset].summary,
-.layout-cards .card input[type=reset].h4,
-input[type=reset].smallprint,
-input[type=reset].caption,
 form input[type=reset].description,
 .small input[type=reset],
-.pager input[type=reset],
-details.classic input[type=reset],
-.accordion-set.classic details input[type=reset],
-details.simple input[type=reset],
-.accordion-set.simple details input[type=reset],
-details.compact input[type=reset],
-.accordion-set.compact details input[type=reset],
-.layout-cards .card .summary input[type=reset],
-.layout-cards .card h4 input[type=reset],
-.layout-cards .card .h4 input[type=reset],
-.smallprint input[type=reset],
-dl.documentation dd input[type=reset],
-figcaption input[type=reset],
-.caption input[type=reset],
-.secondary-navigation ul ul ul li input[type=reset],
-.menu-block-title + .secondary-navigation ul ul li input[type=reset],
 form .description input[type=reset],
 fieldset legend input[type=reset],
 a.link-button.small,
-a.link-button.pager,
-.layout-cards .card a.link-button.summary,
-.layout-cards .card a.link-button.h4,
-a.link-button.smallprint,
-a.link-button.caption,
 form a.link-button.description,
 .small a.link-button,
-.pager a.link-button,
-details.classic a.link-button,
-.accordion-set.classic details a.link-button,
-details.simple a.link-button,
-.accordion-set.simple details a.link-button,
-details.compact a.link-button,
-.accordion-set.compact details a.link-button,
-.layout-cards .card .summary a.link-button,
-.layout-cards .card h4 a.link-button,
-.layout-cards .card .h4 a.link-button,
-.smallprint a.link-button,
-dl.documentation dd a.link-button,
-figcaption a.link-button,
-.caption a.link-button,
-.secondary-navigation ul ul ul li a.link-button,
-.menu-block-title + .secondary-navigation ul ul li a.link-button,
 form .description a.link-button,
 fieldset legend a.link-button {
   padding: 0.28em 1.25em 0.32em;
 }
-form .small button, form .pager button, form details.classic button, form .accordion-set.classic details button, .accordion-set.classic form details button, form details.simple button, form .accordion-set.simple details button, .accordion-set.simple form details button, form details.compact button, form .accordion-set.compact details button, .accordion-set.compact form details button, form .layout-cards .card .summary button, .layout-cards .card form .summary button, form .layout-cards .card h4 button, .layout-cards .card form h4 button, form .layout-cards .card .h4 button, .layout-cards .card form .h4 button, form .smallprint button, form dl.documentation dd button, dl.documentation form dd button, form figcaption button, form .caption button, form .secondary-navigation ul ul ul li button, .secondary-navigation ul ul ul form li button, form .menu-block-title + .secondary-navigation ul ul li button, .menu-block-title + .secondary-navigation ul ul form li button, form .description button, form fieldset legend button, fieldset form legend button {
+form .small button, form .description button, form fieldset legend button, fieldset form legend button {
   padding: 0.28em 1.25em 0.32em;
 }
 
-form.small button, form.pager button, .layout-cards .card form.summary button, .layout-cards .card form.h4 button, form.smallprint button, form.caption button, form form.description button {
+form.small button, form form.description button {
   padding: 0.28em 1.25em 0.32em;
 }
 
-form button.mini, form .block-callout button.badge, .block-callout form button.badge, form button.metadata-set, form button.ui-tooltip, form .layout-cards button.badge, .layout-cards form button.badge, form .responsive-banner button.caption, .responsive-banner form button.caption, form button.pill, .mini form button, .block-callout .badge form button, .metadata-set form button, .ui-tooltip form button, .layout-cards .badge form button, .responsive-banner figcaption form button, .responsive-banner .caption form button, .pill form button,
+form button.mini, .mini form button,
 button.button.mini,
-.block-callout button.button.badge,
-button.button.metadata-set,
-button.button.ui-tooltip,
-.layout-cards button.button.badge,
-.responsive-banner button.button.caption,
-button.button.pill,
 .mini button.button,
-.block-callout .badge button.button,
-.metadata-set button.button,
-.ui-tooltip button.button,
-.layout-cards .badge button.button,
-.responsive-banner figcaption button.button,
-.responsive-banner .caption button.button,
-.pill button.button,
 input[type=button].mini,
-.block-callout input[type=button].badge,
-input[type=button].metadata-set,
-input[type=button].ui-tooltip,
-.layout-cards input[type=button].badge,
-.responsive-banner input[type=button].caption,
-input[type=button].pill,
 .mini input[type=button],
-.block-callout .badge input[type=button],
-.metadata-set input[type=button],
-.ui-tooltip input[type=button],
-.layout-cards .badge input[type=button],
-.responsive-banner figcaption input[type=button],
-.responsive-banner .caption input[type=button],
-.pill input[type=button],
 input[type=submit].mini,
-.block-callout input[type=submit].badge,
-input[type=submit].metadata-set,
-input[type=submit].ui-tooltip,
-.layout-cards input[type=submit].badge,
-.responsive-banner input[type=submit].caption,
-input[type=submit].pill,
 .mini input[type=submit],
-.block-callout .badge input[type=submit],
-.metadata-set input[type=submit],
-.ui-tooltip input[type=submit],
-.layout-cards .badge input[type=submit],
-.responsive-banner figcaption input[type=submit],
-.responsive-banner .caption input[type=submit],
-.pill input[type=submit],
 input[type=reset].mini,
-.block-callout input[type=reset].badge,
-input[type=reset].metadata-set,
-input[type=reset].ui-tooltip,
-.layout-cards input[type=reset].badge,
-.responsive-banner input[type=reset].caption,
-input[type=reset].pill,
 .mini input[type=reset],
-.block-callout .badge input[type=reset],
-.metadata-set input[type=reset],
-.ui-tooltip input[type=reset],
-.layout-cards .badge input[type=reset],
-.responsive-banner figcaption input[type=reset],
-.responsive-banner .caption input[type=reset],
-.pill input[type=reset],
 a.link-button.mini,
-.block-callout a.link-button.badge,
-a.link-button.metadata-set,
-a.link-button.ui-tooltip,
-.layout-cards a.link-button.badge,
-.responsive-banner a.link-button.caption,
-a.link-button.pill,
-.mini a.link-button,
-.block-callout .badge a.link-button,
-.metadata-set a.link-button,
-.ui-tooltip a.link-button,
-.layout-cards .badge a.link-button,
-.responsive-banner figcaption a.link-button,
-.responsive-banner .caption a.link-button,
-.pill a.link-button {
+.mini a.link-button {
   padding: 0.15em 0.8em 0.2em;
 }
-form .mini button, form .block-callout .badge button, .block-callout form .badge button, form .metadata-set button, form .ui-tooltip button, form .layout-cards .badge button, .layout-cards form .badge button, form .responsive-banner figcaption button, .responsive-banner form figcaption button, form .responsive-banner .caption button, .responsive-banner form .caption button, form .pill button {
+form .mini button {
   padding: 0.15em 0.8em 0.2em;
 }
 
-form.mini button, .block-callout form.badge button, form.metadata-set button, form.ui-tooltip button, .layout-cards form.badge button, .responsive-banner form.caption button, form.pill button {
+form.mini button {
   padding: 0.15em 0.8em 0.2em;
 }
 
@@ -5659,142 +5526,82 @@ input[type=reset].round,
 a.link-button.round {
   border-radius: 100em;
 }
-form button.bordered, form .block-callout button.badge, .block-callout form button.badge,
+form button.bordered,
 button.button.bordered,
-.block-callout button.button.badge,
 input[type=button].bordered,
-.block-callout input[type=button].badge,
 input[type=submit].bordered,
-.block-callout input[type=submit].badge,
 input[type=reset].bordered,
-.block-callout input[type=reset].badge,
-a.link-button.bordered,
-.block-callout a.link-button.badge {
+a.link-button.bordered {
   border: 1px solid rgba(0, 0, 0, 0.4);
 }
-form button.bordered:hover, form .block-callout button.badge:hover, .block-callout form button.badge:hover, form button.bordered:focus, form .block-callout button.badge:focus, .block-callout form button.badge:focus,
+form button.bordered:hover, form button.bordered:focus,
 button.button.bordered:hover,
-.block-callout button.button.badge:hover,
 button.button.bordered:focus,
-.block-callout button.button.badge:focus,
 input[type=button].bordered:hover,
-.block-callout input[type=button].badge:hover,
 input[type=button].bordered:focus,
-.block-callout input[type=button].badge:focus,
 input[type=submit].bordered:hover,
-.block-callout input[type=submit].badge:hover,
 input[type=submit].bordered:focus,
-.block-callout input[type=submit].badge:focus,
 input[type=reset].bordered:hover,
-.block-callout input[type=reset].badge:hover,
 input[type=reset].bordered:focus,
-.block-callout input[type=reset].badge:focus,
 a.link-button.bordered:hover,
-.block-callout a.link-button.badge:hover,
-a.link-button.bordered:focus,
-.block-callout a.link-button.badge:focus {
+a.link-button.bordered:focus {
   border-color: rgba(0, 0, 0, 0.7);
 }
-form button.bordered:active, form .block-callout button.badge:active, .block-callout form button.badge:active,
+form button.bordered:active,
 button.button.bordered:active,
-.block-callout button.button.badge:active,
 input[type=button].bordered:active,
-.block-callout input[type=button].badge:active,
 input[type=submit].bordered:active,
-.block-callout input[type=submit].badge:active,
 input[type=reset].bordered:active,
-.block-callout input[type=reset].badge:active,
-a.link-button.bordered:active,
-.block-callout a.link-button.badge:active {
+a.link-button.bordered:active {
   border-color: rgba(0, 0, 0, 0.9);
 }
-form button.bordered.white, form .block-callout button.white.badge, .block-callout form button.white.badge, form button.bordered.light-gray, form .block-callout button.light-gray.badge, .block-callout form button.light-gray.badge,
+form button.bordered.white, form button.bordered.light-gray,
 button.button.bordered.white,
-.block-callout button.button.white.badge,
 button.button.bordered.light-gray,
-.block-callout button.button.light-gray.badge,
 input[type=button].bordered.white,
-.block-callout input[type=button].white.badge,
 input[type=button].bordered.light-gray,
-.block-callout input[type=button].light-gray.badge,
 input[type=submit].bordered.white,
-.block-callout input[type=submit].white.badge,
 input[type=submit].bordered.light-gray,
-.block-callout input[type=submit].light-gray.badge,
 input[type=reset].bordered.white,
-.block-callout input[type=reset].white.badge,
 input[type=reset].bordered.light-gray,
-.block-callout input[type=reset].light-gray.badge,
 a.link-button.bordered.white,
-.block-callout a.link-button.white.badge,
-a.link-button.bordered.light-gray,
-.block-callout a.link-button.light-gray.badge {
+a.link-button.bordered.light-gray {
   border: 1px solid rgba(0, 0, 0, 0.2);
 }
-form button.bordered.white:hover, form .block-callout button.white.badge:hover, .block-callout form button.white.badge:hover, form button.bordered.white:focus, form .block-callout button.white.badge:focus, .block-callout form button.white.badge:focus, form button.bordered.light-gray:hover, form .block-callout button.light-gray.badge:hover, .block-callout form button.light-gray.badge:hover, form button.bordered.light-gray:focus, form .block-callout button.light-gray.badge:focus, .block-callout form button.light-gray.badge:focus,
+form button.bordered.white:hover, form button.bordered.white:focus, form button.bordered.light-gray:hover, form button.bordered.light-gray:focus,
 button.button.bordered.white:hover,
-.block-callout button.button.white.badge:hover,
 button.button.bordered.white:focus,
-.block-callout button.button.white.badge:focus,
 button.button.bordered.light-gray:hover,
-.block-callout button.button.light-gray.badge:hover,
 button.button.bordered.light-gray:focus,
-.block-callout button.button.light-gray.badge:focus,
 input[type=button].bordered.white:hover,
-.block-callout input[type=button].white.badge:hover,
 input[type=button].bordered.white:focus,
-.block-callout input[type=button].white.badge:focus,
 input[type=button].bordered.light-gray:hover,
-.block-callout input[type=button].light-gray.badge:hover,
 input[type=button].bordered.light-gray:focus,
-.block-callout input[type=button].light-gray.badge:focus,
 input[type=submit].bordered.white:hover,
-.block-callout input[type=submit].white.badge:hover,
 input[type=submit].bordered.white:focus,
-.block-callout input[type=submit].white.badge:focus,
 input[type=submit].bordered.light-gray:hover,
-.block-callout input[type=submit].light-gray.badge:hover,
 input[type=submit].bordered.light-gray:focus,
-.block-callout input[type=submit].light-gray.badge:focus,
 input[type=reset].bordered.white:hover,
-.block-callout input[type=reset].white.badge:hover,
 input[type=reset].bordered.white:focus,
-.block-callout input[type=reset].white.badge:focus,
 input[type=reset].bordered.light-gray:hover,
-.block-callout input[type=reset].light-gray.badge:hover,
 input[type=reset].bordered.light-gray:focus,
-.block-callout input[type=reset].light-gray.badge:focus,
 a.link-button.bordered.white:hover,
-.block-callout a.link-button.white.badge:hover,
 a.link-button.bordered.white:focus,
-.block-callout a.link-button.white.badge:focus,
 a.link-button.bordered.light-gray:hover,
-.block-callout a.link-button.light-gray.badge:hover,
-a.link-button.bordered.light-gray:focus,
-.block-callout a.link-button.light-gray.badge:focus {
+a.link-button.bordered.light-gray:focus {
   border-color: rgba(0, 0, 0, 0.5);
 }
-form button.bordered.white:active, form .block-callout button.white.badge:active, .block-callout form button.white.badge:active, form button.bordered.light-gray:active, form .block-callout button.light-gray.badge:active, .block-callout form button.light-gray.badge:active,
+form button.bordered.white:active, form button.bordered.light-gray:active,
 button.button.bordered.white:active,
-.block-callout button.button.white.badge:active,
 button.button.bordered.light-gray:active,
-.block-callout button.button.light-gray.badge:active,
 input[type=button].bordered.white:active,
-.block-callout input[type=button].white.badge:active,
 input[type=button].bordered.light-gray:active,
-.block-callout input[type=button].light-gray.badge:active,
 input[type=submit].bordered.white:active,
-.block-callout input[type=submit].white.badge:active,
 input[type=submit].bordered.light-gray:active,
-.block-callout input[type=submit].light-gray.badge:active,
 input[type=reset].bordered.white:active,
-.block-callout input[type=reset].white.badge:active,
 input[type=reset].bordered.light-gray:active,
-.block-callout input[type=reset].light-gray.badge:active,
 a.link-button.bordered.white:active,
-.block-callout a.link-button.white.badge:active,
-a.link-button.bordered.light-gray:active,
-.block-callout a.link-button.light-gray.badge:active {
+a.link-button.bordered.light-gray:active {
   border-color: rgba(0, 0, 0, 0.3);
 }
 form button.classic,
@@ -6608,9 +6415,13 @@ dialog.form-updates.show {
 }
 .ui-tabs [role=tabpanel] {
   padding: 1.5em 0;
+  display: flow-root;
 }
 .ui-tabs [role=tabpanel] > :last-child {
   margin-bottom: 0;
+}
+.ui-tabs [role=tabpanel][hidden=hidden] {
+  display: none;
 }
 .ui-tabs:not(.tabs-navbar) [role=tablist] button {
   background: rgba(187, 187, 187, 0.2);
@@ -7526,7 +7337,7 @@ button.back-to-top.floating {
 }
 @media (min-width: 1200px) {
   .dropdown-megamenu.dropdown-megaman {
-    background: url("../images/fun/rush_sprite.gif") 1vw 100% no-repeat, url("../images/fun/megaman_sprite.gif") calc(1vw + 21px) 100% no-repeat;
+    background: url("../images/photos/rush_sprite.gif") 1vw 100% no-repeat, url("../images/photos/megaman_sprite.gif") calc(1vw + 21px) 100% no-repeat;
   }
   .dropdown-megamenu.dropdown-megaman.fill:not(.dark) {
     background-color: #ededed;
@@ -7618,6 +7429,29 @@ button.back-to-top.floating {
 .dropdown-megamenu .top-level-li > .children > li.menu-feature .link-button {
   display: inline-block !important;
 }
+.dropdown-megamenu a + p, .dropdown-megamenu a + button + p {
+  color: #606060;
+  margin: 0.5em 0 1.5em;
+}
+@media (max-width: 959px) {
+  .dropdown-megamenu a + p, .dropdown-megamenu a + button + p {
+    padding: 0 3.75em 0.5em 1em;
+  }
+}
+.dropdown-megamenu a + p a, .dropdown-megamenu a + button + p a {
+  display: revert !important;
+  padding: revert !important;
+  background: none !important;
+  text-decoration: underline !important;
+}
+.dark .dropdown-megamenu a + p, .dropdown-megamenu.dark a + p, .dark .dropdown-megamenu a + button + p, .dropdown-megamenu.dark a + button + p {
+  color: #b1b1b1;
+}
+@media (max-width: 959px) {
+  .dropdown-megamenu li.open > a:has(+ button + p) {
+    border-bottom: 0 !important;
+  }
+}
 
 .cds-slider {
   background: #444;
@@ -7634,6 +7468,12 @@ button.back-to-top.floating {
   content: "";
   z-index: 3;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.6) 100%);
+}
+.cds-slider.reduced-overlay:after {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.2) 100%);
+}
+.cds-slider.no-overlay:after {
+  content: none;
 }
 .cds-slider .slider-ui {
   position: relative;
@@ -7667,6 +7507,7 @@ button.back-to-top.floating {
 .cds-slider .slide-buffer {
   background: transparent 50% 15% no-repeat;
   background-size: cover;
+  object-fit: cover;
   z-index: -1;
 }
 .cds-slider .slide-buffer.current-slide {
@@ -7720,6 +7561,12 @@ button.back-to-top.floating {
 }
 .cds-slider .quick .caption-inner.active {
   transition: opacity 0.08s linear 0.24s;
+}
+.cds-slider .first-run .caption-inner {
+  transition: none;
+}
+.cds-slider .first-run .caption-inner.active {
+  transition: none;
 }
 .cds-slider .empty a.caption-focus {
   display: block;
@@ -7800,7 +7647,7 @@ main .cds-slider {
   #header .cds-slider:after, .cds-slider#header:after {
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.65) 100%), linear-gradient(215deg, rgba(21, 103, 166, 0.5) 0%, rgba(21, 103, 166, 0) 75%);
   }
-  #header .cds-slider .cu-header, .cds-slider#header .cu-header {
+  #header .cds-slider .cu-header, #header .cds-slider.dark .cu-header, .cds-slider#header .cu-header, .cds-slider#header.dark .cu-header {
     background: none;
   }
   #header .cds-slider .slider-caption, .cds-slider#header .slider-caption {
@@ -7870,6 +7717,7 @@ main .cds-slider {
 .cds-slider .campaign-nav .next-prev a .fa {
   font-size: 24px;
   margin: 0;
+  opacity: 1;
 }
 .cds-slider .campaign-nav .next-prev a .fa.fa-angle-right {
   padding-left: 0.05em;
@@ -7910,7 +7758,7 @@ main .cds-slider {
   background: #fff !important;
   box-shadow: 0 0 0 1px rgb(255, 255, 255), 0 0 0 2px rgba(0, 0, 0, 0.5);
 }
-.cds-slider .campaign-nav .active .sr-only:after, .cds-slider .campaign-nav .active .num:after {
+.cds-slider .campaign-nav .active .num:after {
   content: " (current slide)";
 }
 .cds-slider.nav-right .campaign-nav, .cds-slider .nav-right .campaign-nav {
@@ -8778,6 +8626,11 @@ button.tooltip {
     background-size: cover;
   }
 }
+@media (min-width: 1200px) {
+  .ui-hover-tabs .tab-content {
+    min-height: 23em;
+  }
+}
 .ui-hover-tabs .tab-content.active {
   opacity: 1;
   transition: opacity 0.8s;
@@ -8955,6 +8808,7 @@ button.tooltip {
 } */
 /* --------------------------------------- */
 .back-to-toc {
+  font-size: 14px;
   float: right;
   text-decoration: none;
   position: relative;
@@ -9193,10 +9047,8 @@ body, .base-font, h4, h5, h6, .h4, .h5, .h6 {
   font-family: "freight-sans-pro", sans-serif;
 }
 
-.sans, .secondary-navigation > ul > li.current-menu-ancestor.current-menu-parent > a,
-.secondary .menu-block-title,
-div.sidebar .menu-block-title,
-details .menu-block-title, .block-callout .badge {
+.sans,
+.menu-block-title {
   font-family: "freight-sans-pro", sans-serif;
 }
 
@@ -9310,6 +9162,10 @@ strong, b, th {
 .region-sidebar div.block-editor-block-list__block:not(.sidebar):not(.article):not(.wp-block-cd-card):not(.wp-block-cd-card-container),
 .region-sidebar div.wp-block-template-part:not(.sidebar):not(.article) {
   display: contents;
+}
+
+:root {
+  --cu-red: #b31b1b;
 }
 
 /*# sourceMappingURL=base.css.map */

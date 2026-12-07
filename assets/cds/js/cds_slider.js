@@ -1,4 +1,4 @@
-/* CWD Image Slider (ama39, last update: 11/14/25)
+/* CDS Image Slider (last update: 9/24/26)
    - ...
    - >> TODO: more introduction and documentation will be added here soon (in the meantime, please see the "Scripted Components" documentation for more information) <<
    - preloads images and creates "buffer" layers to allow cover placement and ensure smooth transitions
@@ -15,62 +15,73 @@
    - -- Indicator clicks or caption focus during a slide transition will now queue the request to take place as soon as the current transition completes (Next and Previous buttons are unaffected).
    - -- If a slide has no title, no caption, and no alt text, but does have a link, a clickable icon will be displayed for visual users. (However, this is a content entry error! All links should have descriptive text. To screen readers, it will only announce the link as, e.g., "Slide 3".)
    ------------------------------------------------------------------------- */
-
-// Default Settings
-var default_div = '#site-header'; // default background container
-var default_caption_div = '#site-headline'; // default caption container
-var default_heading2 = ''; // default second heading container (unused by default) *Target a heading tag (not a div) with a inner span. e.g., "#slider-extra-headline" to target <h1 id="slider-extra-headline"><span>Placeholder Heading Text</span></h1>
-var default_slide_time = 8; // time between transitions (in seconds)
-var default_transition_speed = 1; // speed of image cross-fade (in seconds) *Note: This only affects image transitions. Caption transition timing is controlled by CSS [cwd_slider.css]
-var default_quickslide = true; // transition more quickly between slides on initial load, and when manually-requested by user click/focus)
-var default_autoplay = true; // if true, the slider will cycle through images on load (but will stop after user interaction)
-var default_random_start = true; // if true, the slider will start on a random slide (instead of always starting at 1)
-var default_caption_height = '8em'; // must be enough height to accommodate the tallest caption text (only for top-aligned captions) (NYI)
-var default_image_path = ''; // path to images (if not using absolute paths)
-var default_bg_color = '#363f47'; // basic fill color behind images (may be visible briefly during page load)
-
-// Global Variables
-var slider_count = 0;
-var captionless = true; // switched to false when visible captions are detected on any slide (applies a body class for adjusting the design)
-var keyboard_nav = true; // used to track and distinguish between mouse clicks and keyboard or screen reader navigation
-
-// Navigation Options
-var align = 'left'; // alignment: 'left' or 'right' (NYI)
-var valign = 'top'; // vertical caption alignment: 'top' or 'bottom' (NYI)
-var no_numbers = true; // disable numbers on slide buttons
-var nextprev = true; // provide Next and Previous buttons
-
-
-
-/* -----------------------------------------------------------------------------------------
-   Initialize Slider
-   -----------------------------------------------------------------------------------------
-   - Generates and renders a slider with navigation and desired settings
-   - All arguments are described above in "default settings"
-   - Arguments are optional (they override the default settings) though 'div' and 'caption' will typically be included 
--------------------------------------------------------------------------------------------- */
-function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,quickslide) {
+	 
+(function($) {
+	// Default Settings
+	var default_div = '#site-header'; // default background container
+	var default_caption_div = '#site-headline'; // default caption container
+	var default_heading2 = ''; // default second heading container (unused by default) *Target a heading tag (not a div) with a inner span. e.g., "#slider-extra-headline" to target <h1 id="slider-extra-headline"><span>Placeholder Heading Text</span></h1>
+	var default_slide_time = 8; // time between transitions (in seconds)
+	var default_transition_speed = 1; // speed of image cross-fade (in seconds) *Note: This only affects image transitions. Caption transition timing is controlled by CSS [slider.scss]
+	var default_quickslide = true; // transition more quickly between slides on initial load, and when manually-requested by user click/focus)
+	var default_autoplay = true; // if true, the slider will cycle through images on load (but will stop after user interaction)
+	var default_random_start = true; // if true, the slider will start on a random slide (instead of always starting at 1)
+	var default_caption_height = '8em'; // must be enough height to accommodate the tallest caption text (only for top-aligned captions) (NYI)
+	var default_image_path = ''; // path to images (if not using absolute paths)
+	var default_bg_color = '#363f47'; // basic fill color behind images (may be visible briefly during page load)
 	
-	// instanced variables
-	slider_count++;
-	var sid = 's' + slider_count; // unique identifier prefix (e.g., 's1') - prepended to various IDs ("s1-slide-image1", "s1-slide-caption1", etc...)
-	var image_array = window['image_array' + slider_count];
-	var current_slide = 0;
-	var slide_count = 0;
-	var starting_slide = 0;
-	var autoplaying = false;
-	var slide_interval;
-	var is_transitioning = false;
-	var queued_request = false;
-	var photo_credit_mode = false;
+	// Global Variables
+	var slider_count = 0;
+	var captionless = true; // switched to false when visible captions are detected on any slide (applies a body class for adjusting the design)
+	var keyboard_nav = true; // used to track and distinguish between mouse clicks and keyboard or screen reader navigation
+	var manual_mode = false;
 	
-	jQuery(document).ready(function($) {
-
+	// Navigation Options
+	var align = 'left'; // alignment: 'left' or 'right' (NYI)
+	var valign = 'top'; // vertical caption alignment: 'top' or 'bottom' (NYI)
+	var no_numbers = true; // disable numbers on slide buttons
+	var nextprev = true; // provide Next and Previous buttons
+	
+	
+	
+	/* -----------------------------------------------------------------------------------------
+		Initialize Slider
+		-----------------------------------------------------------------------------------------
+		- Generates and renders a slider with navigation and desired settings
+		- All arguments are described above in "default settings"
+		- Arguments are optional (they override the default settings) though 'div' and 'caption' will typically be included
+	-------------------------------------------------------------------------------------------- */
+	cds_slider = function(div,caption,time,speed,auto,random,height,path,bg,heading2,quickslide) {
+		
+		// instanced variables
+		if (!manual_mode) { slider_count++ };
+		//var image_array = window['image_array' + slider_count];
+		var current_slide = 0;
+		var slide_count = 0;
+		var starting_slide = 0;
+		var autoplaying = false;
+		var slide_interval;
+		var is_transitioning = false;
+		var queued_request = false;
+		var photo_credit_mode = false;
+		var first_slide_change = true;
+		
+		if (manual_mode) {
+			var sid = $(div).attr('id'); // for manual mode, the unique identifier prefix is derived from the container ID
+			var image_array = [];
+			slide_count = $(div).find('.slide-buffer').length || 0;
+		}
+		else {
+			var sid = 's' + slider_count; // unique identifier prefix (e.g., 's1') - prepended to various IDs ("s1-slide-image1", "s1-slide-caption1", etc...)
+			var image_array = window['image_array' + slider_count];
+			slide_count = image_array.length || 0;
+		}
+		
 		// patch $.isNumeric() for jQuery 4+
 		function isNumeric(value) {
 			return typeof value === 'number' && isFinite(value);
 		}
-
+		
 		// apply arguments or use defaults
 		var image_div = div || default_div;
 		var caption_div = caption || default_caption_div;
@@ -83,110 +94,113 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 		if (auto == true || auto == false) { var autoplay = auto; } else { var autoplay = default_autoplay; }
 		if (random == true || random == false) { var random_start = random; } else { var random_start = default_random_start; }
 		if (quickslide == true || quickslide == false) { var quickslide_on = quickslide; } else { var quickslide_on = default_quickslide; }
-				
+		
 		// additional variables
 		//$(caption_div).attr('tabindex','-1').addClass('aria-target'); // set focus target for accessibility
 		var caption_div_inner = caption_div + ' .caption-inner';
-		slide_count = image_array.length || 0;
-	
+		
 		// lock the height
 		//if (valign == 'top') {
 		//	$(caption_div).css('height',caption_height);
 		//}
 		
 		// setup
-		$(image_div).addClass('cds-slider');
+		$(image_div).addClass('cds-slider scripted');
 		$(image_div).css('background',bg_color); // background color
-		$(caption_div).find('.caption-inner').remove(); // remove static caption if present
+		if (!manual_mode) { $(caption_div).find('.caption-inner').remove(); } // remove static caption if present
 		if ($(caption_div).hasClass('photo-credits')) {
 			photo_credit_mode = true; // restyles the caption into an icon with tooltip for simple photo credits instead of headlines
 		}
-	
-		// build image set and preload
-		for (i=0;i<slide_count;i++) {
+		
+		// build image set and preload (but not in manual mode)
+		if (!manual_mode) {
 			
-			// set up image and image data
-			$(image_div).append('<div class="slide-buffer" id="'+sid+'-slide-buffer'+i+'"></div>');
-			// slide data
-			$('#'+sid+'-slide-buffer'+i).data('loaded',false); // <- load status
-			$('#'+sid+'-slide-buffer'+i).data('heading',image_array[i][1]); // <- heading
-			$('#'+sid+'-slide-buffer'+i).data('caption',image_array[i][2]); // <- caption
-			$('#'+sid+'-slide-buffer'+i).data('link',image_array[i][3]); // <- link
-			$('#'+sid+'-slide-buffer'+i).data('alt',image_array[i][4]); // <- alt text
-			$('#'+sid+'-slide-buffer'+i).data('heading2',image_array[i][5]); // <- second heading
-			$('#'+sid+'-slide-buffer'+i).data('cta1',image_array[i][6]); // <- action button 1 label // @CTA
-			$('#'+sid+'-slide-buffer'+i).data('cta1_link',image_array[i][7]); // <- action button 1 href // @CTA
-			$('#'+sid+'-slide-buffer'+i).data('cta2',image_array[i][8]); // <- action button 2 label // @CTA
-			$('#'+sid+'-slide-buffer'+i).data('cta2_link',image_array[i][9]); // <- action button 2 href // @CTA
-			// load image
-			$('#'+sid+'-slide-buffer'+i).css('background-image','url('+image_array[i][0]+')');
+			for (i=0;i<slide_count;i++) {
 			
-			// set up caption container
-			$(caption_div).append('<div class="caption-inner caption'+i+'"></div>');
-			if ( $('#'+sid+'-slide-buffer'+i).data('link') != '' ) {
-				$(caption_div_inner + '.caption'+i).append('<a class="caption-focus"></a>');
-				$(caption_div_inner + '.caption'+i+' a').attr('href',$('#'+sid+'-slide-buffer'+i).data('link'));
-			}
-			else {
-				$(caption_div_inner + '.caption'+i).append('<div class="caption-focus" tabIndex="0"></div>');
-			}
+				// set up image and image data
+				$(image_div).append('<div class="slide-buffer" id="'+sid+'-slide-buffer'+i+'"></div>');
+				// slide data
+				$('#'+sid+'-slide-buffer'+i).data('loaded',false); // <- load status
+				$('#'+sid+'-slide-buffer'+i).data('heading',image_array[i][1]); // <- heading
+				$('#'+sid+'-slide-buffer'+i).data('caption',image_array[i][2]); // <- caption
+				$('#'+sid+'-slide-buffer'+i).data('link',image_array[i][3]); // <- link
+				$('#'+sid+'-slide-buffer'+i).data('alt',image_array[i][4]); // <- alt text
+				$('#'+sid+'-slide-buffer'+i).data('heading2',image_array[i][5]); // <- second heading
+				$('#'+sid+'-slide-buffer'+i).data('cta1',image_array[i][6]); // <- action button 1 label // @CTA
+				$('#'+sid+'-slide-buffer'+i).data('cta1_link',image_array[i][7]); // <- action button 1 href // @CTA
+				$('#'+sid+'-slide-buffer'+i).data('cta2',image_array[i][8]); // <- action button 2 label // @CTA
+				$('#'+sid+'-slide-buffer'+i).data('cta2_link',image_array[i][9]); // <- action button 2 href // @CTA
+				// load image
+				$('#'+sid+'-slide-buffer'+i).css('background-image','url('+image_array[i][0]+')');
 			
-			// add titles and/or captions
-			if ( $('#'+sid+'-slide-buffer'+i).data('heading') != '' ) {
-				$(caption_div_inner + '.caption'+i+' .caption-focus').append('<h2><span>'+$('#'+sid+'-slide-buffer'+i).data('heading')+'</span></h2>');
-			}
-			if ( $('#'+sid+'-slide-buffer'+i).data('caption') != '' ) {
-				$(caption_div_inner + '.caption'+i+' .caption-focus').append('<p><span>'+$('#'+sid+'-slide-buffer'+i).data('caption')+'</span></p>');
-			}
-			
-			// add action buttons // @CTA
-			if ( (($('#'+sid+'-slide-buffer'+i).data('cta1') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta1_link') != undefined) || ($('#'+sid+'-slide-buffer'+i).data('cta2') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta2_link') != undefined)) && $('#'+sid+'-slide-buffer'+i).data('link') == '') {
-				$(caption_div_inner + '.caption'+i+' .caption-focus').append('<div class="flex cta-buttons">');
-				
-				if ( $('#'+sid+'-slide-buffer'+i).data('cta1') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta1_link') != undefined) {
-					$(caption_div_inner + '.caption'+i+' .caption-focus .cta-buttons').append('<div><a class="link-button space-right" href="'+$('#'+sid+'-slide-buffer'+i).data('cta1_link')+'">'+$('#'+sid+'-slide-buffer'+i).data('cta1')+'</a></div>');
-				}
-				if ( $('#'+sid+'-slide-buffer'+i).data('cta2') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta2_link') != undefined) {
-					$(caption_div_inner + '.caption'+i+' .caption-focus .cta-buttons').append('<div><a class="link-button space-right" href="'+$('#'+sid+'-slide-buffer'+i).data('cta2_link')+'">'+$('#'+sid+'-slide-buffer'+i).data('cta2')+'</a></div>');
-				}
-				
-				$(caption_div_inner + '.caption'+i+' .caption-focus').append('</div>');
-			}
-			
-			// detect visible captions
-			if (image_array[i][1].length > 0 || image_array[i][2].length > 0) {
-				captionless = false;
-			}
-			else {
-				// detect empty captions and supply alt text if available
-				$(caption_div_inner + '.caption'+i).addClass('empty');
-				if ( $('#'+sid+'-slide-buffer'+i).data('alt') != '' ) {
-					$(caption_div_inner + '.caption'+i+' .caption-focus').append('<p class="sr-only"><span>'+$('#'+sid+'-slide-buffer'+i).data('alt')+'</span></p>');
+				// set up caption container
+				$(caption_div).append('<div class="caption-inner caption'+i+'"></div>');
+				if ( $('#'+sid+'-slide-buffer'+i).data('link') != '' ) {
+					$(caption_div_inner + '.caption'+i).append('<a class="caption-focus"></a>');
+					$(caption_div_inner + '.caption'+i+' a').attr('href',$('#'+sid+'-slide-buffer'+i).data('link'));
 				}
 				else {
-					// captions are empty and no alt text was supplied :-( but we'll at least add a caption let the user know what slide they're on (benefits keyboard users too)
-					$(caption_div_inner + '.caption'+i+' .caption-focus').append('<p class="sr-only"><span>Slide '+(i+1)+'</span></p>');
+					$(caption_div_inner + '.caption'+i).append('<div class="caption-focus" tabIndex="0"></div>');
 				}
-			}
 			
-			// photo credit mode
-			if (photo_credit_mode) {
-				$(caption_div_inner + '.caption'+i).find('.caption-focus').wrapInner('<div class="photo-credit-text off"></div>');
-				$(caption_div_inner + '.caption'+i).find('.caption-focus').append('<span class="photo-credit-icon zmdi zmdi-camera" aria-hidden="true"><span class="sr-only">Show Photo Credit</span></span>');
-				$(caption_div_inner + '.caption'+i).find('.photo-credit-icon').hover(function() {
-					$(this).prev('.photo-credit-text').removeClass('off');
-				}, function() {
-					$(this).prev('.photo-credit-text').addClass('off');
-				});
-			}
+				// add titles and/or captions
+				if ( $('#'+sid+'-slide-buffer'+i).data('heading') != '' ) {
+					$(caption_div_inner + '.caption'+i+' .caption-focus').append('<h2><span>'+$('#'+sid+'-slide-buffer'+i).data('heading')+'</span></h2>');
+				}
+				if ( $('#'+sid+'-slide-buffer'+i).data('caption') != '' ) {
+					$(caption_div_inner + '.caption'+i+' .caption-focus').append('<p><span>'+$('#'+sid+'-slide-buffer'+i).data('caption')+'</span></p>');
+				}
 			
-		}
-		if (captionless) {
-			$('body').addClass('slider-no-caption');
+				// add action buttons // @CTA
+				if ( (($('#'+sid+'-slide-buffer'+i).data('cta1') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta1_link') != undefined) || ($('#'+sid+'-slide-buffer'+i).data('cta2') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta2_link') != undefined)) && $('#'+sid+'-slide-buffer'+i).data('link') == '') {
+					$(caption_div_inner + '.caption'+i+' .caption-focus').append('<div class="flex cta-buttons">');
+				
+					if ( $('#'+sid+'-slide-buffer'+i).data('cta1') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta1_link') != undefined) {
+						$(caption_div_inner + '.caption'+i+' .caption-focus .cta-buttons').append('<div><a class="link-button space-right" href="'+$('#'+sid+'-slide-buffer'+i).data('cta1_link')+'">'+$('#'+sid+'-slide-buffer'+i).data('cta1')+'</a></div>');
+					}
+					if ( $('#'+sid+'-slide-buffer'+i).data('cta2') != undefined && $('#'+sid+'-slide-buffer'+i).data('cta2_link') != undefined) {
+						$(caption_div_inner + '.caption'+i+' .caption-focus .cta-buttons').append('<div><a class="link-button space-right" href="'+$('#'+sid+'-slide-buffer'+i).data('cta2_link')+'">'+$('#'+sid+'-slide-buffer'+i).data('cta2')+'</a></div>');
+					}
+				
+					$(caption_div_inner + '.caption'+i+' .caption-focus').append('</div>');
+				}
+			
+				// detect visible captions
+				if (image_array[i][1].length > 0 || image_array[i][2].length > 0) {
+					captionless = false;
+				}
+				else {
+					// detect empty captions and supply alt text if available
+					$(caption_div_inner + '.caption'+i).addClass('empty');
+					if ( $('#'+sid+'-slide-buffer'+i).data('alt') != '' ) {
+						$(caption_div_inner + '.caption'+i+' .caption-focus').append('<p class="sr-only"><span>'+$('#'+sid+'-slide-buffer'+i).data('alt')+'</span></p>');
+					}
+					else {
+						// captions are empty and no alt text was supplied :-( but we'll at least add a caption let the user know what slide they're on (benefits keyboard users too)
+						$(caption_div_inner + '.caption'+i+' .caption-focus').append('<p class="sr-only"><span>Slide '+(i+1)+'</span></p>');
+					}
+				}
+			
+				// photo credit mode
+				if (photo_credit_mode) {
+					$(caption_div_inner + '.caption'+i).find('.caption-focus').wrapInner('<div class="photo-credit-text off"></div>');
+					$(caption_div_inner + '.caption'+i).find('.caption-focus').append('<span class="photo-credit-icon zmdi zmdi-camera" aria-hidden="true"><span class="sr-only">Show Photo Credit</span></span>');
+					$(caption_div_inner + '.caption'+i).find('.photo-credit-icon').on('mouseenter', function() {
+						$(this).prev('.photo-credit-text').removeClass('off');
+					}).on('mouseleave', function() {
+						$(this).prev('.photo-credit-text').addClass('off');
+					});
+				}
+		
+			}
+			if (captionless) {
+				$('body').addClass('slider-no-caption');
+			}
 		}
 		
 		//$(caption_div).wrapInner('<div class="container">');
-
+		$(caption_div).addClass('first-run');
+		
 		// activate first slide and start slider
 		if (random_start == true) { // random start
 			starting_slide = Math.floor(Math.random() * slide_count);
@@ -222,7 +236,7 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 			// activate next slide
 			changeSlide(next_slide,true);
 		}
-
+		
 		/* Generate a button for each slide plus "Next" and "Previous"
 		---------------------------------------------------------------------- */
 		function buildNav() {
@@ -237,19 +251,24 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 			
 			$(caption_div_inner).last().after('<div class="campaign-nav '+align+numbers+'" aria-hidden="false"><h3 class="sr-only">View Another Slide</h3>'+nextprev_html+'<ul class="list-menu sans"></ul></div>');
 			$(image_div + ' .slide-buffer').each(function(i){
+				
+				if (manual_mode) {
+					$(this).data('heading',$(caption_div_inner + '.caption'+i).find('h2').text());
+				}
 				$(caption_div + ' ul').append('<li><a role="button" href="#"><span class="dot"><span class="num">'+(i+1)+'</span></span><span class="sr-only">. '+$(this).data('heading')+'</span></a></li>');
+				
 			});
 			$(caption_div + ' ul').children('li').eq(current_slide).children('a').addClass('active');
 			
 			$(caption_div + ' ul').find('a').each(function(i){
-				$(this).mouseenter(function(e){
+				$(this).on('mouseenter', function(e){
 					keyboard_nav = false;
-				}).mouseleave(function(e){
+				}).on('mouseleave', function(e){
 					keyboard_nav = true;
-				}).click(function(e){
+				}).on('click', function(e){
 					e.preventDefault();
 					clearInterval(slide_interval);
-					if (!is_transitioning) {			
+					if (!is_transitioning) {
 						if (i != current_slide) {
 							changeSlide(i,false);
 						}
@@ -263,8 +282,8 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 				});
 			});
 			
-			// next and previous buttons				
-			$(caption_div + ' .next-prev a').click(function(e){
+			// next and previous buttons
+			$(caption_div + ' .next-prev a').on('click', function(e){
 				e.preventDefault();
 				clearInterval(slide_interval);
 				if (!is_transitioning) {
@@ -284,20 +303,20 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 				}
 			});
 			
-			$(caption_div + ' a[role="button"').keydown(function(e) {
+			$(caption_div + ' a[role="button"').on('keydown', function(e) {
 				if (e.keyCode == 13 || e.keyCode == 32) { // enter or space key
 					e.preventDefault();
 				}
-			}).keyup(function(e) {
+			}).on('keyup', function(e) {
 				if (e.keyCode == 13 || e.keyCode == 32) { // triggers on key up
 					$(this).trigger('click');
 				}
 			});
 			
-			$(image_div + ' a, ' + image_div + ' .caption-focus').focus(function() { // end autoplay when any UI element receives focus
+			$(image_div + ' a, ' + image_div + ' .caption-focus').on('focus', function() { // end autoplay when any UI element receives focus
 				clearInterval(slide_interval);
 			});
-			$(caption_div).find('.caption-inner .caption-focus, .caption-inner a').focus(function() { // activate appropriate slide when any caption receives focus // @CTA
+			$(caption_div).find('.caption-inner .caption-focus, .caption-inner a').on('focus', function() { // activate appropriate slide when any caption receives focus // @CTA
 				var target = $(this).closest('.caption-inner').index(); // @CTA
 				if (target != current_slide) {
 					if (!is_transitioning) {
@@ -308,14 +327,14 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 					}
 				}
 			});
-
+		
 		}
-
+		
 		/* Change slide (with transition during autoplay or instant when clicked)
 		---------------------------------------------------------------------- */
 		function changeSlide(slide,include_transition) {
-						
-			/* LEGACY CODE: these variables are no longer used. Caption transition timing is now controlled by CSS [cwd_slider.css]. */
+			
+			/* LEGACY CODE: these variables are no longer used. Caption transition timing is now controlled by CSS [slider.scss]. */
 			/* ---------------------------------------------------------------------------------------------------------
 			var c_speed = transition_speed * 1000; // convert transition to milliseconds
 			var c_quickspeed = transition_speed * 200; // calculate "quick" transition speed (for captions)
@@ -325,7 +344,7 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 				c_speed = 300;
 				c_quickspeed = 80;
 			}
-			 ----------------------------------------------------------------- */
+			----------------------------------------------------------------- */
 			
 			
 			var c_speed = transition_speed * 1000; // convert transition to milliseconds
@@ -337,6 +356,12 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 				if ( heading2_h != '' ) {
 					$(heading2_h + ' span').addClass('quick');
 				}
+			}
+			// omit transition when activating the initial slide
+			if (first_slide_change) {
+				c_speed = 100;
+				first_slide_change = false;
+				$(caption_div).removeClass('first-run');
 			}
 			
 			current_slide = slide;
@@ -350,7 +375,7 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 				$(heading2_h + ' span').addClass('extra-heading-animate').text($('#'+sid+'-slide-buffer'+slide).data('heading2'));
 			}
 			
-			/* LEGACY CODE: Caption transition and timing is now controlled by CSS [cwd_slider.css]. */
+			/* LEGACY CODE: Caption transition and timing is now controlled by CSS [slider.scss]. */
 			/* ------------------------------------------------------------------------------------------
 			// transition and update caption data
 			if (include_transition == 'image-only') {
@@ -366,7 +391,7 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 					});
 				});
 			}
-			 ----------------------------------------------------------------- */
+			----------------------------------------------------------------- */
 			
 			// transition caption
 			$(caption_div_inner).removeClass('active');
@@ -388,13 +413,58 @@ function cwd_slider(div,caption,time,speed,auto,random,height,path,bg,heading2,q
 			
 			$(caption_div).removeClass('quick');
 		}
+	}
 	
+	// Manual Sliders
+	var refresh_timeout;
 	
-	// End jQuery(document).ready
-	});
-}	
-
-
-
-
-
+	window.initManualSliders = function() {
+		
+		$('#header.cds-slider-manual, .cds-slider-manual:not(.scripted)').each(function() {	
+			let auto = ($(this).attr('data-auto') === 'true');
+			let random = ($(this).attr('data-random') === 'true');
+	
+			manual_mode = true;
+	
+			cds_slider(
+				'#'+ $(this).attr('id'),
+				'#'+ $(this).attr('data-caption'),
+				parseInt($(this).attr('data-time')),
+				parseInt($(this).attr('data-speed')),
+				auto,
+				random
+			);
+	
+			manual_mode = false;
+			
+			if ( $('body').hasClass('block-editor-iframe__body') ) {
+				$('.slider-caption').attr('tabindex',0);
+				$('.caption-focus a, a.caption-focus').removeAttr('href');
+			}
+		});
+	}
+	
+	// Refresh Manual Sliders (e.g., in a CMS block editor environment) 
+	window.refreshManualSliders = function() {
+		if ( $('body').hasClass('block-editor-iframe__body') ) {
+			clearTimeout(refresh_timeout);
+			refresh_timeout = setTimeout(function() {
+				initManualSliders();
+			},100);
+		}
+	}
+	
+	if (typeof Drupal !== 'undefined' && Drupal.behaviors) {
+		Drupal.behaviors.initManualSliders = {
+			// This Drupal behavior will initialize on page load *and* AJAX loads.
+			attach: function(context) {
+				window.initManualSliders(context);
+			}
+		}
+	} else { // If not Drupal, initialize on document ready
+		$(function() {
+			initManualSliders();
+		});
+	}
+	
+})(jQuery);

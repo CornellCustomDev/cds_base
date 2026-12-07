@@ -3,6 +3,7 @@
 // 01. 
 // 02. 
 
+@forward "../base/utility";
 
 @keyframes tab-arrow-transition {
 	0%   { background-image: none; background-position: calc(100% - 5px) calc(100% - 0.08em); }
@@ -226,11 +227,14 @@
 			// JavaScript control begins
 			opacity: 0;
 			transition: opacity 0.4s;
-			min-height: 21em; // ~400px
+			min-height: 21em; // ~336px at medium text size
 			margin-bottom: 0;
 			pointer-events: none;
 			background: transparent 50% 50% no-repeat;
 			background-size: cover;
+		}
+		@media (min-width: 1200px) {
+			min-height: 23em; // ~414px at medium text size
 		}
 		
 		&.active {

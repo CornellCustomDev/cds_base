@@ -1,19 +1,19 @@
-/* CWD Experimental Functionality (ama39, last update: 11/12/25)
+/* CWD Experimental Functionality (last update: 5/20/26)
 	Experimental/non-production scripting to help with demonstration and documentation. Some of this may eventually graduate to CWD Utilities.
    - 1. Automated Table of Contents
    - 2. Code Copy
    ------------------------------------------------------------------------- */
 
-		
+
 // 1. Automated Table of Contents ---------------------------------------------------------------
-	
+
 // defaults
 var default_origin_target = '#main-article-content';
 var default_toc_target = '#page-toc';
-	
+
 function autoTOC(origin_target,toc_target) {
 	
-	jQuery(document).ready(function($) {	
+	$(function() {
 		// apply arguments or use defaults
 		var origin = origin_target || default_origin_target;
 		var toc = toc_target || default_toc_target;
@@ -35,14 +35,14 @@ function autoTOC(origin_target,toc_target) {
 					$(this).parent().html($(this).parent().html().trim()).after(' '); // move any spacing outside the span
 				});
 				var link_label = $(link_label_process).html().trim();
-
+				
 				// remove number prefix from labels if present
 				if ( !isNaN(link_label.charAt(0)) ) {
 					if ( link_label.charAt(1) == '.' ) {
-						link_label = link_label.substr(2).trim();
+						link_label = link_label.substring(2).trim();
 					}
 					else if ( link_label.charAt(2) == '.' ) {
-						link_label = link_label.substr(3).trim();
+						link_label = link_label.substring(3).trim();
 					}
 				}
 				$(this).attr('id','section-'+(i+1)).addClass('toc').after('<a href="' + origin + '" class="back-to-toc" title="Back to Top"><span class="sr-only">Back to Top</span></a>');
@@ -74,7 +74,7 @@ function autoTOC(origin_target,toc_target) {
 				else {
 					$(toc + ' > ol > ol:last-of-type > ol:last-of-type').append('<li><a href="#section-'+(i+1)+'">'+link_label+'</a></li>');
 				}
-				
+			
 			});
 			
 			// Nesting Cleanup (moves sublists into the list item above them for proper nesting)
@@ -83,7 +83,7 @@ function autoTOC(origin_target,toc_target) {
 			});
 			
 			// "Back to Top" mouse events
-			$('.back-to-toc').click(function(e) {
+			$('.back-to-toc').on('click', function(e) {
 				e.preventDefault();
 				$('html, body').animate({
 					scrollTop: 0
@@ -93,7 +93,7 @@ function autoTOC(origin_target,toc_target) {
 				//return false;
 			});
 			// Anchor link mouse events
-			$(toc + ' a').click(function(e) {
+			$(toc + ' a').on('click', function(e) {
 				e.preventDefault();
 				var c_target = $(this).attr('href');
 				var c_target_offset = $(c_target).offset();
@@ -106,14 +106,14 @@ function autoTOC(origin_target,toc_target) {
 			});
 		}
 	});
-	
+
 }
 
 // 2. Code Copy -----------------------------------------------------------
-	
+
 function codeCopySetup(selectors) {
 	
-	jQuery(document).ready(function($) {
+	$(function() {
 		
 		$(selectors).addClass('code-copy');
 		$('.code-copy').before('<button class="button-copy enabled"><span class="sr-only">Copy Code</span></button>');
@@ -124,7 +124,7 @@ function codeCopySetup(selectors) {
 			if ( $(copy_target).hasClass('align-right') || $(copy_target).hasClass('column') || $(copy_target).hasClass('sidebar') ) {
 				$(this).addClass('right');
 			}
-			$(this).click(function() {
+			$(this).on('click', function() {
 				$(copy_target).removeClass('code-copy');
 				var markup = $(copy_target).prop('outerHTML').toString();
 				try {
@@ -145,12 +145,6 @@ function codeCopySetup(selectors) {
 	});
 }
 
-
-// Window Load ------------------------------------------------------------
-$(window).on('load', function(e) {
-	
-
-});
 
 // Utility ----------------------------------------------------------------
 

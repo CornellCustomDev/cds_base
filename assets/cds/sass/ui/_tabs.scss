@@ -29,9 +29,14 @@
 	
 	[role='tabpanel'] {
 		padding: 1.5em 0;
+		display: flow-root;
 		
 		& > :last-child {
 			margin-bottom: 0;
+		}
+		
+		&[hidden='hidden'] {
+			display: none;
 		}
 	}
 	

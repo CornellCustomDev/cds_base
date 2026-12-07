@@ -184,12 +184,12 @@
 	width: 14px;
 	height: 14px;
 }
-.card-slider.pips-bottom {
+.card-slider.pips-bottom { // this CSS is no longer needed, in favor of changing the actual DOM order in JS
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 }
-.card-slider.pips-bottom .pips {
+.card-slider.pips-bottom .pips { // this CSS is no longer needed, in favor of changing the actual DOM order in JS
 	order: 3;
 }
 

@@ -4,6 +4,8 @@
 // 02. Buttons
 // 03. Dialogs and Notifications
 
+@forward "../base/content";
+@forward "../base/utility";
 
 // Forms
 
@@ -246,10 +248,10 @@ input[type='file']::-webkit-file-upload-button {
 	vertical-align: middle;
 	
 	&:hover, &:focus {
-		background-color: lighten(#006699,5%);
+		background-color: #0077b3;
 	}
 	&:active {
-		background-color: darken(#006699,5%);
+		background-color: #005580;
 	}
 }
 input[type='file']::file-selector-button {
@@ -269,10 +271,10 @@ input[type='file']::file-selector-button {
 	vertical-align: middle;
 	
 	&:hover, &:focus {
-		background-color: lighten(#006699,5%);
+		background-color: #0077b3;
 	}
 	&:active {
-		background-color: darken(#006699,5%);
+		background-color: #005580;
 	}
 }
 
@@ -529,7 +531,7 @@ a.link-button {
 	-webkit-appearance: none;
 	appearance: none;
 	text-decoration: none;
-	white-space: nowrap;
+	//white-space: nowrap;
 	margin: 0;
 	padding: 0.4em 1.25em 0.45em;
 	background: #006699;
@@ -545,20 +547,20 @@ a.link-button {
 	}
 	
 	&:hover, &:focus {
-		background-color: lighten(#006699,5%);
+		background-color: #0077b3;
 	}
 	&:active {
-		background-color: darken(#006699,5%);
+		background-color: #005580;
 	}
 	
 	&.blue {
 		background: #006699;
 		
 		&:hover, &:focus {
-			background-color: lighten(#006699,5%);
+			background-color: #0077b3;
 		}
 		&:active {
-			background-color: darken(#006699,5%);
+			background-color: #005580;
 		}
 	}
 	
@@ -566,11 +568,11 @@ a.link-button {
 		background: #b31b1b;
 		
 		&:hover, &:focus {
-			background-color: lighten(#b31b1b,5%);
+			background-color: #c91e1e;
 			color: #fff;
 		}
 		&:active {
-			background-color: darken(#b31b1b,7%);
+			background-color: #941616;
 			color: #fff;
 		}
 	}
@@ -579,10 +581,10 @@ a.link-button {
 		background: #df1e12;
 		
 		&:hover, &:focus {
-			background-color: lighten(#df1e12,5%);
+			background-color: #ed2a1e;
 		}
 		&:active {
-			background-color: darken(#df1e12,7%);
+			background-color: #be1a0f;
 		}
 	}
 	
@@ -590,10 +592,10 @@ a.link-button {
 		background: #073949;
 		
 		&:hover, &:focus {
-			background-color: lighten(#073949,5%);
+			background-color: #094b60;
 		}
 		&:active {
-			background-color: darken(#073949,5%);
+			background-color: #052732;
 		}
 	}
 	
@@ -601,10 +603,10 @@ a.link-button {
 		background: #4b7b2b;
 		
 		&:hover, &:focus {
-			background-color: lighten(#4b7b2b,5%);
+			background-color: #578e32;
 		}
 		&:active {
-			background-color: darken(#4b7b2b,5%);
+			background-color: #3f6824;
 		}
 	}
 	
@@ -612,10 +614,10 @@ a.link-button {
 		background: #000;
 		
 		&:hover, &:focus {
-			background-color: lighten(#000,20%);
+			background-color: #333333;
 		}
 		&:active {
-			background-color: lighten(#000,30%);
+			background-color: #4d4d4d;
 		}
 	}
 	
@@ -623,10 +625,10 @@ a.link-button {
 		background: #60646a;
 		
 		&:hover, &:focus {
-			background-color: lighten(#60646a,5%);
+			background-color: #6c7177;
 		}
 		&:active {
-			background-color: darken(#60646a,5%);
+			background-color: #54575d;
 		}
 	}
 	
@@ -635,10 +637,10 @@ a.link-button {
 		color: #000;
 		
 		&:hover, &:focus {
-			background-color: darken(#fff,5%);
+			background-color: #f2f2f2;
 		}
 		&:active {
-			background-color: darken(#fff,10%);
+			background-color: #e6e6e6;
 			color: #444;
 		}
 	}
@@ -648,10 +650,10 @@ a.link-button {
 		color: #000;
 		
 		&:hover, &:focus {
-			background-color: darken(#efefef,5%);
+			background-color: #e2e2e2;
 		}
 		&:active {
-			background-color: darken(#efefef,10%);
+			background-color: #d6d6d6;
 			color: #444;
 		}
 	}
@@ -661,10 +663,10 @@ a.link-button {
 		color: #000;
 		
 		&:hover, &:focus {
-			background-color: darken(#dbdbdb,4%);
+			background-color: #d1d1d1;
 		}
 		&:active {
-			background-color: darken(#dbdbdb,10%);
+			background-color: #c2c2c2;
 			color: #333;
 		}
 	}
@@ -673,10 +675,10 @@ a.link-button {
 		background: #2b2b2b;
 		
 		&:hover, &:focus {
-			background-color: lighten(#2b2b2b,5%);
+			background-color: #383838;
 		}
 		&:active {
-			background-color: darken(#2b2b2b,5%);
+			background-color: #1e1e1e;
 		}
 	}
 	

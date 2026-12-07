@@ -1,5 +1,5 @@
-/* CDS Motion Design (last update: 2/27/26)
-   - -- 
+/* CDS Motion Design (last update: 5/20/26)
+   - --
    ------------------------------------------------------------------------- */
 
 (function($){
@@ -18,11 +18,11 @@
 			if (element_height < 120) { // for small elements, use a minimum height to feed motion parameters below
 				element_height = 120;
 			}
-		
+			
 			$(this).css('transform','translateY(0)');
 			$(this).attr('data-offset-start', Math.round( $(this).offset().top - $(window).innerHeight() ));
 			$(this).attr('data-offset-end', Math.round( $(this).offset().top + $(window).innerHeight() ));
-		
+			
 			// @todo: the following calculations are serviceable, but could be better
 			// -- the aim is to adjust the amount of animation distance to suit the size of the element and the device viewport
 			$(this).attr('data-motion-multiplier', (element_height / 3) / $(window).innerHeight() );
@@ -79,7 +79,7 @@
 	
 	/* DOM Events
 	-- ------------------------------------------------------------------ */
-	$(document).ready(function() {
+	window.attachMotionEvents = function() {
 		
 		if ( $('[class*=cds-motion-]').length > 0 ) {
 			
@@ -94,7 +94,7 @@
 			
 			// Continued in the load event below...
 		}
-	});
+	}
 	
 	$(window).on('load', function() {
 		
@@ -106,4 +106,17 @@
 		}, 10); // 0.01s delay
 	});
 	
+	if (typeof Drupal !== 'undefined' && Drupal.behaviors) {
+		Drupal.behaviors.attachMotionEvents = {
+			// This Drupal behavior will initialize on page load *and* AJAX loads.
+			attach: function() {
+				window.attachMotionEvents();
+			}
+		}
+	} else { // If not Drupal, initialize on document ready
+		$(function() {
+			attachMotionEvents();
+		});
+	}
+
 })(jQuery);

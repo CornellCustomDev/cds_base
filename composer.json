@@ -10,6 +10,29 @@
             "role": "Maintainer"
         }
     ],
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/CornellCustomDev/cds.git"
+        }
+    ],
+    "require": {
+        "cornell-custom-dev/cds": "^2.0",
+        "composer/installers": "^2.0",
+        "oomphinc/composer-installers-extender": "*"
+    },
+    "extra": {
+        "installer-types": ["library"],
+        "installer-paths": {
+            "assets/{$name}/": ["cornell-custom-dev/cds"]
+        }
+    },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "oomphinc/composer-installers-extender": true
+        }
+    }
 }

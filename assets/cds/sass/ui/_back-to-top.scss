@@ -1,6 +1,8 @@
 // CDS Component: UI Back-to-Top Button
 // ---------------------------------------------------------------------------
 
+@forward "../base/utility";
+
 @keyframes button-reveal {
 	0%   { opacity: 0; }
 	100% { opacity: 1; }

@@ -1,6 +1,9 @@
 // CDS Component: UI Image Slider
 // ---------------------------------------------------------------------------
 
+@forward "../base/utility";
+@forward "../base/content";
+
 .cds-slider {
 	background: #444;
 	background-image: none !important;
@@ -17,6 +20,12 @@
 		content: '';
 		z-index: 3;
 		background: linear-gradient(to bottom, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.6) 100%);
+	}
+	&.reduced-overlay:after {
+		background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.2) 100%);
+	}
+	&.no-overlay:after {
+		content: none;
 	}
 	
 	.slider-ui {
@@ -55,6 +64,7 @@
 		@extend .stunt-double-lite;
 		background: transparent 50% 15% no-repeat;
 		background-size: cover;
+		object-fit: cover;
 		z-index: -1;
 		
 		&.current-slide {
@@ -112,6 +122,13 @@
 		
 		&.active {
 			transition: opacity 0.08s linear 0.24s;
+		}
+	}
+	.first-run .caption-inner {
+		transition: none;
+		
+		&.active {
+			transition: none;
 		}
 	}
 	
@@ -195,7 +212,8 @@
 			&:after {
 				background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.65) 100%), linear-gradient(215deg, rgba(21,103,166,0.5) 0%, rgba(21,103,166,0) 75%);
 			}
-			.cu-header {
+			.cu-header, 
+			&.dark .cu-header {
 				background: none;
 			}
 			.slider-caption {
@@ -273,6 +291,7 @@
 				.fa {
 					font-size: 24px;
 					margin: 0;
+					opacity: 1;
 					
 					&.fa-angle-right {
 						padding-left: 0.05em;
@@ -320,7 +339,7 @@
 			background: #fff !important;
 			box-shadow: 0 0 0 1px rgba(255,255,255,1), 0 0 0 2px rgba(0,0,0,0.5);
 		}
-		.active .sr-only:after {
+		.active .num:after {
 			content: ' (current slide)';
 		}
 	}
